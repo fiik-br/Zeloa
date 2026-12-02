@@ -27,6 +27,43 @@ jest.mock('@/hooks/use-profile', () => ({
   }),
 }));
 
+const mockRoutines = {
+  routines: [],
+  loading: false,
+  error: null,
+  reload: jest.fn(),
+  createRoutine: jest.fn(),
+  updateRoutine: jest.fn(),
+  replaceSteps: jest.fn(),
+  deleteRoutine: jest.fn(),
+  listSteps: jest.fn(),
+  getRoutine: jest.fn(),
+};
+jest.mock('@/hooks/use-routines', () => ({ useRoutines: () => mockRoutines }));
+
+const mockToday = {
+  date: '2026-12-02',
+  items: [],
+  loading: false,
+  error: null,
+  reload: jest.fn(),
+  toggle: jest.fn(),
+};
+jest.mock('@/hooks/use-today', () => ({ useToday: () => mockToday }));
+
+const mockTasks = {
+  tasks: [],
+  habits: [],
+  loading: false,
+  error: null,
+  reload: jest.fn(),
+  createTask: jest.fn(),
+  updateTask: jest.fn(),
+  setActive: jest.fn(),
+  deleteTask: jest.fn(),
+};
+jest.mock('@/hooks/use-tasks', () => ({ useTasks: () => mockTasks }));
+
 const routes = [
   ['hoje', strings.tabs.hoje],
   ['rotinas', strings.tabs.rotinas],
@@ -41,6 +78,10 @@ it.each(routes)('renders the real /%s route with the complete app layout', async
   expect(screen.getAllByText(title).length).toBeGreaterThan(0);
   if (route === 'perfil') {
     expect(screen.getByText(strings.profile.title)).toBeOnTheScreen();
+  } else if (route === 'hoje') {
+    expect(screen.getByText(strings.hoje.empty)).toBeOnTheScreen();
+  } else if (route === 'rotinas') {
+    expect(screen.getByText(strings.rotinas.empty)).toBeOnTheScreen();
   } else {
     expect(screen.getByText(strings.common.comingSoon)).toBeOnTheScreen();
   }
