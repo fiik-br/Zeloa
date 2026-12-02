@@ -2,6 +2,7 @@ jest.mock('expo-sqlite', () => {
   const React = jest.requireActual<typeof import('react')>('react');
 
   return {
+    useSQLiteContext: () => ({}),
     SQLiteProvider: ({ children }: { children: React.ReactNode }) =>
       React.createElement(React.Fragment, null, children),
   };

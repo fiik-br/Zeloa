@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import type { StyleProp, TextInputProps, TextStyle, ViewStyle } from 'react-native';
+import type { ComponentRef, Ref } from 'react';
 
 import { fontFamily, fontSizes, radii, spacing, touchTarget, useTheme } from '@/theme';
 
@@ -12,6 +13,7 @@ export interface InputProps extends TextInputProps {
   containerStyle?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;
   errorStyle?: StyleProp<TextStyle>;
+  ref?: Ref<ComponentRef<typeof TextInput>>;
 }
 
 export function Input({
@@ -23,6 +25,7 @@ export function Input({
   labelStyle,
   errorStyle,
   style,
+  ref,
   accessibilityLabel,
   accessibilityHint,
   accessibilityState,
@@ -46,6 +49,7 @@ export function Input({
       ) : null}
       <TextInput
         {...inputProps}
+        ref={ref}
         accessibilityLabel={accessibilityLabel ?? label ?? inputProps.placeholder}
         accessibilityHint={hint}
         accessibilityState={{ ...accessibilityState, disabled: !isEditable }}

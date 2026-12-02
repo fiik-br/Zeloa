@@ -15,25 +15,26 @@ import {
   timeOfDayValues,
 } from './schema';
 import { isLocalDate } from '@/utils/product';
-import type { ThemeMode } from '@/theme/tokens';
+import { themeModes } from '@/theme/tokens';
+import { strings } from '@/i18n/pt-BR';
 
 const localDate = z.string().refine(isLocalDate, 'Use a real local date in YYYY-MM-DD format');
 const nullableLocalDate = localDate.nullable();
-const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:mm');
+const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, strings.validation.time);
 const nullableTime = time.nullable();
 const score = z.number().int().min(1).max(5);
 const nonNegativeInteger = z.number().int().nonnegative();
-const themeModes = z.enum(['system', 'light', 'dark'] satisfies [ThemeMode, ...ThemeMode[]]);
+const themeModeSchema = z.enum(themeModes, { error: strings.validation.invalid });
 
 const profileFields = {
-  name: z.string().trim().min(1),
-  skinType: z.enum(skinTypes),
-  skinConcerns: z.array(z.enum(skinConcerns)),
-  hairType: z.enum(hairTypes),
+  name: z.string().trim().min(1, strings.validation.required),
+  skinType: z.enum(skinTypes, { error: strings.validation.invalid }),
+  skinConcerns: z.array(z.enum(skinConcerns, { error: strings.validation.invalid })),
+  hairType: z.enum(hairTypes, { error: strings.validation.invalid }),
   goals: z.array(z.string()),
   morningTime: time,
   nightTime: time,
-  theme: themeModes,
+  theme: themeModeSchema,
   onboardingDone: z.boolean(),
 };
 

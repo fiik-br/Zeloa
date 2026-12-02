@@ -1,13 +1,15 @@
 import { Nunito_400Regular, Nunito_600SemiBold, Nunito_700Bold } from '@expo-google-fonts/nunito';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider } from 'expo-router';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { SQLiteProvider } from 'expo-sqlite';
-import { useEffect } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { initializeDatabase } from '@/db/client';
+import { useProfile } from '@/hooks/use-profile';
+import { useUiStore } from '@/store/ui-store';
 import { useTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -60,11 +62,32 @@ function RootContent() {
       }}
     >
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false, contentStyle: styles.content }}>
-        <Stack.Screen name="(tabs)" />
-      </Stack>
+      <OnboardingGate>
+        <Stack screenOptions={{ headerShown: false, contentStyle: styles.content }}>
+          <Stack.Screen name="(onboarding)" />
+          <Stack.Screen name="(tabs)" />
+        </Stack>
+      </OnboardingGate>
     </ThemeProvider>
   );
 }
 
 const styles = StyleSheet.create({ content: { flex: 1 } });
+
+function OnboardingGate({ children }: { children: ReactNode }) {
+  const { profile, loading } = useProfile();
+  const routed = useRef(false);
+  const setThemeMode = useUiStore((state) => state.setThemeMode);
+
+  useEffect(() => {
+    if (profile?.theme) setThemeMode(profile.theme);
+  }, [profile?.theme, setThemeMode]);
+
+  useEffect(() => {
+    if (loading || routed.current) return;
+    routed.current = true;
+    if (!profile?.onboardingDone) router.replace('/(onboarding)');
+  }, [loading, profile]);
+
+  return children;
+}
