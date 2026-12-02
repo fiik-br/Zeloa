@@ -93,6 +93,7 @@ export const routineInputSchema = z.object(routineFields).extend({
 });
 export const routineUpdateSchema = z.object(routineFields).partial();
 export const routineStepInputSchema = z.object({
+  id: z.string().min(1).optional(),
   title: z.string().trim().min(1),
   instruction: z.string().default(''),
   productId: z.string().nullable().default(null),

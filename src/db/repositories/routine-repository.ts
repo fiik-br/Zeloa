@@ -1,7 +1,14 @@
 import { and, asc, eq } from 'drizzle-orm';
 
 import type { Database } from '@/db/database';
-import { routines, routineSteps, type RoutineKind, type RoutinePeriod } from '@/db/schema';
+import {
+  completions,
+  notificationMap,
+  routines,
+  routineSteps,
+  type RoutineKind,
+  type RoutinePeriod,
+} from '@/db/schema';
 import {
   routineInputSchema,
   routineStepInputSchema,
@@ -45,7 +52,9 @@ export function createRoutineRepository(db: Database) {
 
   async function update(id: string, patch: RoutineUpdate): Promise<Routine> {
     const value = routineUpdateSchema.parse(patch);
-    await db.update(routines).set(value).where(eq(routines.id, id));
+    const hasChanges = Object.entries(value).some(([, fieldValue]) => fieldValue !== undefined);
+
+    if (hasChanges) await db.update(routines).set(value).where(eq(routines.id, id));
     const routine = await get(id);
     if (!routine) throw new Error('Routine does not exist');
     return routine;
@@ -64,15 +73,71 @@ export function createRoutineRepository(db: Database) {
     steps: RoutineStepInput[],
   ): Promise<RoutineStep[]> {
     const values = steps.map((step) => routineStepInputSchema.parse(step));
-    await db.delete(routineSteps).where(eq(routineSteps.routineId, routineId));
-    for (const step of values) {
-      await db.insert(routineSteps).values({ id: newId('step'), routineId, ...step });
-    }
+    const normalized = values.map((step, position) => ({
+      ...step,
+      id: step.id ?? `${routineId}_step_${position}`,
+      position: step.position ?? position,
+    }));
+
+    await db.transaction(async (tx) => {
+      const existing = await tx
+        .select({ id: routineSteps.id })
+        .from(routineSteps)
+        .where(eq(routineSteps.routineId, routineId));
+      const keptIds = new Set(normalized.map((step) => step.id));
+      const removedIds = existing.map((step) => step.id).filter((id) => !keptIds.has(id));
+
+      await tx.delete(routineSteps).where(eq(routineSteps.routineId, routineId));
+      for (const step of normalized) {
+        await tx.insert(routineSteps).values({ routineId, ...step });
+      }
+
+      for (const removedId of removedIds) {
+        await tx
+          .delete(completions)
+          .where(
+            and(eq(completions.sourceType, 'routine_step'), eq(completions.sourceId, removedId)),
+          );
+        await tx
+          .delete(notificationMap)
+          .where(
+            and(
+              eq(notificationMap.sourceType, 'routine_step'),
+              eq(notificationMap.sourceId, removedId),
+            ),
+          );
+      }
+    });
+
     return listSteps(routineId);
   }
 
   async function remove(id: string): Promise<void> {
-    await db.delete(routines).where(eq(routines.id, id));
+    await db.transaction(async (tx) => {
+      const steps = await tx
+        .select({ id: routineSteps.id })
+        .from(routineSteps)
+        .where(eq(routineSteps.routineId, id));
+      for (const step of steps) {
+        await tx
+          .delete(completions)
+          .where(
+            and(eq(completions.sourceType, 'routine_step'), eq(completions.sourceId, step.id)),
+          );
+        await tx
+          .delete(notificationMap)
+          .where(
+            and(
+              eq(notificationMap.sourceType, 'routine_step'),
+              eq(notificationMap.sourceId, step.id),
+            ),
+          );
+      }
+      await tx
+        .delete(notificationMap)
+        .where(and(eq(notificationMap.sourceType, 'routine'), eq(notificationMap.sourceId, id)));
+      await tx.delete(routines).where(eq(routines.id, id));
+    });
   }
 
   return { get, list, create, update, listSteps, replaceSteps, delete: remove };

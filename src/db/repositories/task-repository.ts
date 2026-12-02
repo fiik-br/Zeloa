@@ -1,7 +1,7 @@
 import { and, asc, eq } from 'drizzle-orm';
 
 import type { Database } from '@/db/database';
-import { tasks } from '@/db/schema';
+import { completions, notificationMap, tasks } from '@/db/schema';
 import {
   taskInputSchema,
   taskUpdateSchema,
@@ -43,7 +43,8 @@ export function createTaskRepository(db: Database) {
 
   async function update(id: string, patch: TaskUpdate): Promise<Task> {
     const value = taskUpdateSchema.parse(patch);
-    await db.update(tasks).set(value).where(eq(tasks.id, id));
+    const hasChanges = Object.entries(value).some(([, fieldValue]) => fieldValue !== undefined);
+    if (hasChanges) await db.update(tasks).set(value).where(eq(tasks.id, id));
     const task = await get(id);
     if (!task) throw new Error('Task does not exist');
     return task;
@@ -54,7 +55,21 @@ export function createTaskRepository(db: Database) {
   }
 
   async function remove(id: string): Promise<void> {
-    await db.delete(tasks).where(eq(tasks.id, id));
+    await db.transaction(async (tx) => {
+      await tx
+        .delete(completions)
+        .where(and(eq(completions.sourceType, 'task'), eq(completions.sourceId, id)));
+      await tx
+        .delete(completions)
+        .where(and(eq(completions.sourceType, 'habit'), eq(completions.sourceId, id)));
+      await tx
+        .delete(notificationMap)
+        .where(and(eq(notificationMap.sourceType, 'task'), eq(notificationMap.sourceId, id)));
+      await tx
+        .delete(notificationMap)
+        .where(and(eq(notificationMap.sourceType, 'habit'), eq(notificationMap.sourceId, id)));
+      await tx.delete(tasks).where(eq(tasks.id, id));
+    });
   }
 
   return { get, list, listPresets, create, update, setActive, delete: remove };

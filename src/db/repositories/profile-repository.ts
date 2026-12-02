@@ -24,11 +24,12 @@ export function createProfileRepository(db: Database) {
 
   async function upsert(input: ProfileInput): Promise<UserProfile> {
     const value = profileInputSchema.parse(input);
+    const changes = profileUpdateSchema.parse(input);
     const createdAt = new Date().toISOString();
     await db
       .insert(userProfile)
       .values({ id: USER_PROFILE_ID, createdAt, ...value })
-      .onConflictDoUpdate({ target: userProfile.id, set: value });
+      .onConflictDoUpdate({ target: userProfile.id, set: changes });
     const profile = await get();
     if (!profile) throw new Error('Profile could not be read after saving');
     return profile;
@@ -36,6 +37,12 @@ export function createProfileRepository(db: Database) {
 
   async function update(patch: ProfileUpdate): Promise<UserProfile> {
     const value = profileUpdateSchema.parse(patch);
+    const hasChanges = Object.entries(value).some(([, fieldValue]) => fieldValue !== undefined);
+
+    const current = await get();
+    if (!current) throw new Error('Profile does not exist');
+    if (!hasChanges) return current;
+
     await db.update(userProfile).set(value).where(eq(userProfile.id, USER_PROFILE_ID));
     const profile = await get();
     if (!profile) throw new Error('Profile does not exist');

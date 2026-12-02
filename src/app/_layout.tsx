@@ -28,7 +28,12 @@ export default function RootLayout() {
   if (!fontsLoaded && !fontError) return null;
 
   return (
-    <SQLiteProvider databaseName="zeloa.db" onInit={initializeDatabase}>
+    <SQLiteProvider
+      databaseName="zeloa.db"
+      onInit={async (database) => {
+        await initializeDatabase(database);
+      }}
+    >
       <RootContent />
     </SQLiteProvider>
   );

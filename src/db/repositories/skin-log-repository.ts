@@ -16,12 +16,12 @@ export function createSkinLogRepository(db: Database) {
 
   async function upsert(input: SkinLogUpsert): Promise<SkinLog> {
     const value = skinLogUpsertSchema.parse(input);
-    const existing = await get(value.date);
     const changes = Object.fromEntries(
       Object.entries(value).filter(
         ([key, fieldValue]) => key !== 'date' && fieldValue !== undefined,
       ),
     ) as Partial<Omit<SkinLogUpsert, 'date'>>;
+    const hasChanges = Object.keys(changes).length > 0;
     const insertValue = {
       skinScore: 3,
       pimpleCount: 0,
@@ -35,11 +35,14 @@ export function createSkinLogRepository(db: Database) {
       photoUri: null,
       ...changes,
     };
+    const query = db
+      .insert(skinLogs)
+      .values({ id: newId('skin-log'), date: value.date, ...insertValue });
 
-    if (existing) {
-      await db.update(skinLogs).set(changes).where(eq(skinLogs.date, value.date));
+    if (hasChanges) {
+      await query.onConflictDoUpdate({ target: skinLogs.date, set: changes });
     } else {
-      await db.insert(skinLogs).values({ id: newId('skin-log'), date: value.date, ...insertValue });
+      await query.onConflictDoNothing({ target: skinLogs.date });
     }
 
     const log = await get(value.date);

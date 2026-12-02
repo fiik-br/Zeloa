@@ -1,7 +1,7 @@
 import { and, asc, eq } from 'drizzle-orm';
 
 import type { Database } from '@/db/database';
-import { products, type ProductCategory } from '@/db/schema';
+import { notificationMap, products, type ProductCategory } from '@/db/schema';
 import {
   productInputSchema,
   productUpdateSchema,
@@ -51,6 +51,8 @@ export function createProductRepository(db: Database) {
     const value = productUpdateSchema.parse(patch);
     const current = await get(id);
     if (!current) throw new Error('Product does not exist');
+    const hasChanges = Object.entries(value).some(([, fieldValue]) => fieldValue !== undefined);
+    if (!hasChanges) return current;
 
     const openedAt = value.openedAt === undefined ? current.openedAt : value.openedAt;
     const paoMonths = value.paoMonths === undefined ? current.paoMonths : value.paoMonths;
@@ -69,7 +71,12 @@ export function createProductRepository(db: Database) {
   }
 
   async function remove(id: string): Promise<void> {
-    await db.delete(products).where(eq(products.id, id));
+    await db.transaction(async (tx) => {
+      await tx
+        .delete(notificationMap)
+        .where(and(eq(notificationMap.sourceType, 'product'), eq(notificationMap.sourceId, id)));
+      await tx.delete(products).where(eq(products.id, id));
+    });
   }
 
   return { get, list, create, update, setArchived, delete: remove };

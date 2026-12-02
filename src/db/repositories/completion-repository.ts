@@ -11,7 +11,7 @@ export type Completion = typeof completions.$inferSelect;
 export function createCompletionRepository(db: Database) {
   async function add(input: CompletionInput): Promise<Completion> {
     const value = completionInputSchema.parse(input);
-    const completedAt = value.completedAt ?? new Date().toISOString();
+    const completedAt = new Date(value.completedAt ?? Date.now()).toISOString();
     await db
       .insert(completions)
       .values({ id: newId('completion'), ...value, completedAt })
