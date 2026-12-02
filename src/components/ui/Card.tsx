@@ -26,7 +26,7 @@ export function Card({
     styles.card,
     {
       backgroundColor: colors.surface,
-      borderColor: colors.border,
+      borderColor: colors.borderStrong,
       shadowColor: colors.shadow,
     },
     pressed ? styles.pressed : null,

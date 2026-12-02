@@ -26,15 +26,16 @@ export function Header({
   const { colors } = useTheme();
 
   return (
-    <View
-      accessible={left === undefined && right === undefined}
-      accessibilityRole="header"
-      accessibilityLabel={accessibilityLabel ?? title}
-      style={[styles.container, style]}
-    >
+    <View style={[styles.container, style]}>
       {left}
       <View style={styles.text}>
-        <Text style={[styles.title, { color: colors.text }, titleStyle]}>{title}</Text>
+        <Text
+          accessibilityRole="header"
+          accessibilityLabel={accessibilityLabel ?? title}
+          style={[styles.title, { color: colors.text }, titleStyle]}
+        >
+          {title}
+        </Text>
         {subtitle ? (
           <Text style={[styles.subtitle, { color: colors.textMuted }]}>{subtitle}</Text>
         ) : null}

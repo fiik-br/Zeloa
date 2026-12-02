@@ -1,56 +1,44 @@
-# Welcome to your Expo app 👋
+# Zeloa
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App mobile offline de autocuidado em **português do Brasil**, focado em pele, acne, cabelo, rotinas, produtos e tarefas pessoais. Sem contas, backend, analytics, pagamentos ou envio de dados.
 
-## Get started
+## Stack
 
-1. Install dependencies
+- React Native 0.88 + Expo SDK 58 + TypeScript estrito
+- expo-router + Safe Area
+- Zustand para estado de UI
+- Nunito, Lucide, React Native SVG, Reanimated
+- SQLite/Drizzle, Zod, React Hook Form e expo-notifications serão adicionados nas fases correspondentes
 
-   ```bash
-   npm install
-   ```
+## Fase 1
 
-2. Start the app
+- cinco tabs: Hoje, Rotinas, Produtos, Progresso e Perfil
+- tokens claro/escuro/sistema em `src/theme`
+- design system em `src/components/ui`
+- strings em `src/i18n/pt-BR.ts`
+- testes, lint, formatação e typecheck
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Não há `reset-project`; esta é uma aplicação própria, não um template.
 
-### Other setup steps
+## Scripts
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run format:check
+npx expo-doctor
+```
 
-## Learn more
+`npm test` inclui cobertura mínima de 80%. O app usa os arquivos locais; não precisa de conta Expo para executar offline em uma instalação já configurada.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Aviso de saúde
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+O Zeloa organiza sua rotina e não substitui orientação de dermatologista. Em caso de acne intensa, dor, inflamação forte, cicatrizes ou reação a produtos, procure um profissional.

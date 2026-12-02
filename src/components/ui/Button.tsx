@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 
@@ -32,6 +33,7 @@ export function Button({
   testID,
 }: ButtonProps) {
   const { colors } = useTheme();
+  const [focused, setFocused] = useState(false);
   const isDisabled = disabled || loading;
   const backgroundColor = isDisabled
     ? colors.disabled
@@ -65,10 +67,17 @@ export function Button({
       disabled={isDisabled}
       hitSlop={4}
       onPress={onPress}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
       testID={testID}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor, borderColor, opacity: pressed ? 0.82 : 1 },
+        {
+          backgroundColor,
+          borderColor: focused ? colors.focus : borderColor,
+          borderWidth: focused ? 2 : 1,
+          opacity: pressed ? 0.82 : 1,
+        },
         fullWidth ? styles.fullWidth : null,
         style,
       ]}

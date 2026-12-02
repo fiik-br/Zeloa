@@ -51,7 +51,6 @@ function RootContent() {
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: styles.content }}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="(onboarding)" />
       </Stack>
     </ThemeProvider>
   );

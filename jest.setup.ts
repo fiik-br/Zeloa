@@ -1,5 +1,9 @@
-jest.mock('react-native-reanimated', () => ({
-  __esModule: true,
-  default: { View: require('react-native').View },
-  ZoomIn: { duration: () => ({}) },
-}));
+jest.mock('react-native-reanimated', () => {
+  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+
+  return {
+    __esModule: true,
+    default: { View },
+    ZoomIn: { duration: () => ({}) },
+  };
+});

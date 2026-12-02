@@ -38,6 +38,7 @@ export function Select<T extends string>({
 }: SelectProps<T>) {
   const { colors } = useTheme();
   const [open, setOpen] = useState(false);
+  const [focused, setFocused] = useState(false);
   const selectedOption = options.find((option) => option.value === value);
   const selectionLabel = `${accessibilityLabel ?? label}, ${selectedOption?.label ?? placeholder}`;
 
@@ -51,10 +52,16 @@ export function Select<T extends string>({
         accessibilityState={{ disabled, expanded: open }}
         disabled={disabled}
         onPress={() => setOpen(true)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         hitSlop={4}
         style={({ pressed }) => [
           styles.trigger,
-          { backgroundColor: colors.surface, borderColor: colors.border },
+          {
+            backgroundColor: colors.surface,
+            borderColor: focused ? colors.focus : colors.borderStrong,
+            borderWidth: focused ? 2 : 1,
+          },
           pressed ? styles.pressed : null,
           disabled ? styles.disabled : null,
         ]}
@@ -85,7 +92,7 @@ export function Select<T extends string>({
                   styles.option,
                   {
                     backgroundColor: selected ? colors.surfaceMuted : colors.surface,
-                    borderColor: colors.border,
+                    borderColor: colors.borderStrong,
                   },
                   pressed ? styles.pressed : null,
                 ]}

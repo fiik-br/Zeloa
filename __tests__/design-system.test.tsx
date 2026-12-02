@@ -43,7 +43,7 @@ describe('Zeloa design system', () => {
   });
 
   it('renders Chip with selected state', async () => {
-    await render(<Chip label="Pele oleosa" selected />);
+    await render(<Chip label="Pele oleosa" selected onPress={jest.fn()} />);
 
     expect(screen.getByRole('button', { name: 'Pele oleosa' })).toBeSelected();
   });

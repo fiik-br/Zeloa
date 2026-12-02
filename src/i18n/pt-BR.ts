@@ -23,5 +23,3 @@ export const strings = {
     label: 'Progresso',
   },
 } as const;
-
-export const languageTag = 'pt-BR';

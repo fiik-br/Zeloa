@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import type { StyleProp, TextInputProps, TextStyle, ViewStyle } from 'react-native';
 
@@ -24,12 +25,17 @@ export function Input({
   style,
   accessibilityLabel,
   accessibilityHint,
+  accessibilityState,
+  selectionColor,
+  onFocus,
+  onBlur,
   editable = true,
   placeholderTextColor,
   multiline = false,
   ...inputProps
 }: InputProps) {
   const { colors } = useTheme();
+  const [focused, setFocused] = useState(false);
   const isEditable = editable && !disabled;
   const hint = error ? [accessibilityHint, error].filter(Boolean).join('. ') : accessibilityHint;
 
@@ -42,17 +48,26 @@ export function Input({
         {...inputProps}
         accessibilityLabel={accessibilityLabel ?? label ?? inputProps.placeholder}
         accessibilityHint={hint}
-        accessibilityState={{ disabled: !isEditable }}
+        accessibilityState={{ ...accessibilityState, disabled: !isEditable }}
         editable={isEditable}
         multiline={multiline}
+        onFocus={(event) => {
+          setFocused(true);
+          onFocus?.(event);
+        }}
+        onBlur={(event) => {
+          setFocused(false);
+          onBlur?.(event);
+        }}
         placeholderTextColor={placeholderTextColor ?? colors.textMuted}
-        selectionColor={colors.primary}
+        selectionColor={selectionColor ?? colors.primary}
         style={[
           styles.input,
           multiline ? styles.multiline : null,
           {
             backgroundColor: colors.surface,
-            borderColor: error ? colors.error : colors.border,
+            borderColor: error ? colors.error : focused ? colors.focus : colors.borderStrong,
+            borderWidth: focused ? 2 : 1,
             color: colors.text,
           },
           !isEditable ? { opacity: 0.55 } : null,

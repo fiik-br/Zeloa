@@ -45,7 +45,7 @@ export function ProgressRing({
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          stroke={trackColor ?? colors.border}
+          stroke={trackColor ?? colors.progressTrack}
           strokeWidth={strokeWidth}
           fill="none"
         />

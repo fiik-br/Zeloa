@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 
@@ -23,27 +24,37 @@ export function Chip({
   const { colors } = useTheme();
   const backgroundColor = selected ? colors.primary : colors.surface;
   const textColor = selected ? colors.onPrimary : colors.text;
+  const isDisabled = disabled || !onPress;
+  const [focused, setFocused] = useState(false);
 
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={onPress ? 'button' : 'text'}
       accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ selected, disabled }}
-      disabled={disabled || !onPress}
+      accessibilityState={{ selected, disabled: isDisabled }}
+      disabled={isDisabled}
       hitSlop={4}
       onPress={onPress}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
       style={({ pressed }) => [
         styles.chip,
         {
           backgroundColor,
-          borderColor: selected ? colors.primary : colors.border,
+          borderColor: focused ? colors.focus : selected ? colors.primary : colors.borderStrong,
         },
         pressed ? styles.pressed : null,
-        disabled ? { opacity: 0.55 } : null,
+        isDisabled ? { opacity: 0.55 } : null,
         style,
       ]}
     >
-      <Text style={[styles.label, { color: textColor }]}>{label}</Text>
+      <Text
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.label, { color: textColor }]}
+      >
+        {label}
+      </Text>
     </Pressable>
   );
 }

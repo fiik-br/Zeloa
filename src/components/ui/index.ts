@@ -9,3 +9,4 @@ export { ProgressRing } from './ProgressRing';
 export { Select } from './Select';
 export { Sheet } from './Sheet';
 export { Toast } from './Toast';
+export type { ButtonVariant, Severity } from './types';

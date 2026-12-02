@@ -9,10 +9,10 @@ module.exports = defineConfig([
   eslintPluginPrettierRecommended,
   eslintConfigPrettier,
   {
-    rules: {
-      'prettier/prettier': 'error',
-      '@typescript-eslint/no-explicit-any': 'error',
-      'no-console': 'error',
-    },
+    rules: { 'prettier/prettier': 'error', 'no-console': 'error' },
+  },
+  {
+    files: ['**/*.ts', '**/*.tsx'],
+    rules: { '@typescript-eslint/no-explicit-any': 'error' },
   },
 ]);

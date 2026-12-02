@@ -37,6 +37,7 @@ export function EmptyState({ title, description, icon, actionLabel, onAction }: 
 
 const styles = StyleSheet.create({
   container: {
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: spacing.xxl,

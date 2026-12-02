@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react-native';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
@@ -29,6 +30,7 @@ export function Checkbox({
   testID,
 }: CheckboxProps) {
   const { colors } = useTheme();
+  const [focused, setFocused] = useState(false);
 
   return (
     <Pressable
@@ -39,11 +41,14 @@ export function Checkbox({
       disabled={disabled}
       hitSlop={4}
       onPress={() => onValueChange(!value)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
       testID={testID}
       style={({ pressed }) => [
         styles.row,
         pressed ? styles.pressed : null,
         disabled ? styles.disabled : null,
+        focused ? { borderWidth: 1, borderColor: colors.focus, borderRadius: radii.sm } : null,
         style,
       ]}
     >
@@ -52,7 +57,7 @@ export function Checkbox({
           styles.box,
           {
             backgroundColor: value ? colors.primary : colors.surface,
-            borderColor: value ? colors.primary : colors.border,
+            borderColor: value ? colors.primary : colors.borderStrong,
           },
         ]}
       >

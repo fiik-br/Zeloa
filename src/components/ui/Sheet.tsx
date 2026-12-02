@@ -14,8 +14,7 @@ import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 
 import { strings } from '@/i18n/pt-BR';
-import { fontFamily, fontSizes, radii, spacing, touchTarget } from '@/theme';
-import { useTheme } from '@/theme/use-theme';
+import { fontFamily, fontSizes, radii, spacing, touchTarget, useTheme } from '@/theme';
 
 export interface SheetProps {
   title: string;
