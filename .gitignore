@@ -44,3 +44,6 @@ example
 # generated native folders
 /ios
 /android
+
+# local docs and specs
+docs/
