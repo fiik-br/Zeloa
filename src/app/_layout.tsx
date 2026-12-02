@@ -3,9 +3,11 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { SQLiteProvider } from 'expo-sqlite';
 import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { initializeDatabase } from '@/db/client';
 import { useTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -25,7 +27,11 @@ export default function RootLayout() {
 
   if (!fontsLoaded && !fontError) return null;
 
-  return <RootContent />;
+  return (
+    <SQLiteProvider databaseName="zeloa.db" onInit={initializeDatabase}>
+      <RootContent />
+    </SQLiteProvider>
+  );
 }
 
 function RootContent() {

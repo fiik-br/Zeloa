@@ -8,7 +8,23 @@ App mobile offline de autocuidado em **português do Brasil**, focado em pele, a
 - expo-router + Safe Area
 - Zustand para estado de UI
 - Nunito, Lucide, React Native SVG, Reanimated
-- SQLite/Drizzle, Zod, React Hook Form e expo-notifications serão adicionados nas fases correspondentes
+- expo-sqlite + Drizzle ORM + drizzle-kit, Zod
+- React Hook Form e expo-notifications serão adicionados nas fases correspondentes
+
+## Fase 2
+
+- banco SQLite local `zeloa.db`, sem contas ou servidor
+- migrations versionadas em `src/db/migrations`
+- schema Drizzle em `src/db/schema.ts`
+- repositórios tipados em `src/db/repositories`
+- seeds idempotentes em `src/content` e `src/db/seeds`
+- FKs, índices, WAL e inicialização automática
+- testes contra SQLite in-memory real
+
+```bash
+npm run db:generate
+npm run db:check
+```
 
 ## Fase 1
 
