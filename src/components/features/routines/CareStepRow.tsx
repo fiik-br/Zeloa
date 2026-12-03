@@ -1,11 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { CheckIcon, RoutineIcon } from '@/components/icons';
-import type { RoutineIconKey } from '@/db/schema';
+import { AppIcon, CheckIcon, type AppIconKey } from '@/components/icons';
 import { fontFamily, fontSizes, radii, spacing, useTheme } from '@/theme';
 
 export interface CareStepRowProps {
-  icon: RoutineIconKey;
+  icon: AppIconKey;
   /** Cor suave do chip (fundo do ícone). */
   soft: string;
   /** Tom profundo do ícone. */
@@ -34,7 +33,7 @@ export function CareStepRow({
       style={[styles.container, { backgroundColor: colors.surface, borderColor: colors.border }]}
     >
       <View style={[styles.chip, { backgroundColor: soft }]}>
-        <RoutineIcon name={icon} color={deep} size={20} />
+        <AppIcon name={icon} color={deep} size={20} />
       </View>
       <View style={styles.text}>
         <Text numberOfLines={1} style={[styles.title, { color: colors.text }]}>

@@ -1,9 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Card } from '@/components/ui';
-import { CompletionToggle } from '@/components/features/today/CompletionToggle';
+import { CareStepRow } from '@/components/features/routines/CareStepRow';
 import { strings } from '@/i18n/pt-BR';
-import { spacing, useTheme } from '@/theme';
+import { fontFamily, fontSizes, spacing, useTheme, type ThemeColors } from '@/theme';
 import type { TodayItem as TodayItemData } from '@/utils/routine';
 
 function formatWait(seconds: number): string {
@@ -26,6 +25,29 @@ function timeLabel(item: TodayItemData): string {
   }
 }
 
+function kindLabel(item: TodayItemData): string {
+  if (item.kind === 'routine_step') return strings.rotinas.title;
+  if (item.kind === 'habit') return strings.habitos.title;
+  return strings.tarefas.title;
+}
+
+function kindStyle(
+  item: TodayItemData,
+  colors: ThemeColors,
+): {
+  icon: 'sparkles' | 'heart' | 'check-square';
+  soft: string;
+  deep: string;
+} {
+  if (item.kind === 'routine_step') {
+    return { icon: 'sparkles', soft: colors.primarySoft, deep: colors.primary };
+  }
+  if (item.kind === 'habit') {
+    return { icon: 'heart', soft: colors.successSoft, deep: colors.successText };
+  }
+  return { icon: 'check-square', soft: colors.surfaceMuted, deep: colors.textMuted };
+}
+
 export interface TodayItemProps {
   item: TodayItemData;
   onToggle: (item: TodayItemData) => void;
@@ -33,32 +55,34 @@ export interface TodayItemProps {
 
 export function TodayItem({ item, onToggle }: TodayItemProps) {
   const { colors } = useTheme();
+  const style = kindStyle(item, colors);
+  const metaParts = [timeLabel(item)];
+  if (item.waitSeconds) metaParts.push(formatWait(item.waitSeconds));
+  metaParts.push(kindLabel(item));
+
   return (
-    <Card style={styles.card}>
-      <View style={styles.row}>
-        <CompletionToggle label={item.title} done={item.done} onToggle={() => onToggle(item)} />
-      </View>
+    <View style={styles.wrapper}>
+      <CareStepRow
+        icon={style.icon}
+        soft={style.soft}
+        deep={style.deep}
+        title={item.title}
+        meta={metaParts.join(' · ')}
+        done={item.done}
+        onToggle={() => onToggle(item)}
+      />
       {item.instruction ? (
-        <Text style={{ color: colors.textMuted }}>{item.instruction}</Text>
+        <Text style={[styles.instruction, { color: colors.textMuted }]}>{item.instruction}</Text>
       ) : null}
-      <View style={styles.meta}>
-        <Text style={{ color: colors.textMuted }}>{timeLabel(item)}</Text>
-        {item.waitSeconds ? (
-          <Text style={{ color: colors.textMuted }}>{` · ${formatWait(item.waitSeconds)}`}</Text>
-        ) : null}
-        {item.kind === 'routine_step' ? (
-          <Text style={{ color: colors.textMuted }}>{` · ${strings.rotinas.title}`}</Text>
-        ) : null}
-        {item.kind === 'habit' ? (
-          <Text style={{ color: colors.textMuted }}>{` · ${strings.habitos.title}`}</Text>
-        ) : null}
-      </View>
-    </Card>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { gap: spacing.sm },
-  row: { flexDirection: 'row', alignItems: 'center' },
-  meta: { flexDirection: 'row', flexWrap: 'wrap' },
+  wrapper: { gap: spacing.xs },
+  instruction: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSizes.caption,
+    paddingHorizontal: spacing.sm,
+  },
 });

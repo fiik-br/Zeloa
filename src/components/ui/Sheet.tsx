@@ -1,4 +1,3 @@
-import { X } from 'lucide-react-native';
 import {
   Modal,
   Platform,
@@ -13,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 
+import { CloseIcon } from '@/components/icons';
 import { strings } from '@/i18n/pt-BR';
 import { fontFamily, fontSizes, radii, spacing, touchTarget, useTheme } from '@/theme';
 
@@ -77,7 +77,7 @@ export function Sheet({
               onPress={onClose}
               style={({ pressed }) => [styles.close, { opacity: pressed ? 0.65 : 1 }]}
             >
-              <X color={colors.textMuted} size={22} strokeWidth={2} />
+              <CloseIcon color={colors.textMuted} size={22} strokeWidth={2} />
             </Pressable>
           </View>
           <ScrollView

@@ -251,3 +251,19 @@ export function PencilIcon(props: IconProps) {
     </IconFrame>
   );
 }
+
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <IconFrame strokeWidth={2.2} {...props}>
+      <Path d="M6 9.5l6 6 6-6" />
+    </IconFrame>
+  );
+}
+
+export function CloseIcon(props: IconProps) {
+  return (
+    <IconFrame strokeWidth={2.2} {...props}>
+      <Path d="M6 6l12 12M18 6L6 18" />
+    </IconFrame>
+  );
+}

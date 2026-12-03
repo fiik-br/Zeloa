@@ -3,7 +3,17 @@ import type { ComponentType } from 'react';
 import { routineIcons, type RoutineIconKey } from '@/db/schema';
 
 import {
+  ArrowLeftIcon,
+  BellIcon,
   BookIcon,
+  CalendarIcon,
+  ChartIcon,
+  CheckIcon,
+  CheckSquareIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CloseIcon,
   CoffeeIcon,
   DropletIcon,
   DumbbellIcon,
@@ -12,9 +22,13 @@ import {
   LeafIcon,
   LotionIcon,
   MoonIcon,
+  PackageIcon,
+  PencilIcon,
+  PlusIcon,
   ScissorsIcon,
   SparklesIcon,
   SunIcon,
+  UserIcon,
   WavesIcon,
   type IconProps,
 } from './glyphs';
@@ -39,6 +53,42 @@ const ROUTINE_ICON_COMPONENTS: Record<RoutineIconKey, ComponentType<IconProps>> 
 
 export const ROUTINE_ICON_KEYS = routineIcons;
 
+/** Todos os ícones desenhados do app. */
+export type AppIconKey =
+  | RoutineIconKey
+  | 'arrow-left'
+  | 'bell'
+  | 'calendar'
+  | 'chart'
+  | 'check'
+  | 'check-square'
+  | 'chevron-down'
+  | 'chevron-left'
+  | 'chevron-right'
+  | 'close'
+  | 'package'
+  | 'pencil'
+  | 'plus'
+  | 'user';
+
+const APP_ICON_COMPONENTS: Record<AppIconKey, ComponentType<IconProps>> = {
+  ...ROUTINE_ICON_COMPONENTS,
+  'arrow-left': ArrowLeftIcon,
+  bell: BellIcon,
+  calendar: CalendarIcon,
+  chart: ChartIcon,
+  check: CheckIcon,
+  'check-square': CheckSquareIcon,
+  'chevron-down': ChevronDownIcon,
+  'chevron-left': ChevronLeftIcon,
+  'chevron-right': ChevronRightIcon,
+  close: CloseIcon,
+  package: PackageIcon,
+  pencil: PencilIcon,
+  plus: PlusIcon,
+  user: UserIcon,
+};
+
 export interface RoutineIconProps extends IconProps {
   name: RoutineIconKey;
 }
@@ -46,5 +96,15 @@ export interface RoutineIconProps extends IconProps {
 /** Renders one of the routine block icons by key. */
 export function RoutineIcon({ name, ...props }: RoutineIconProps) {
   const Glyph = ROUTINE_ICON_COMPONENTS[name] ?? SparklesIcon;
+  return <Glyph {...props} />;
+}
+
+export interface AppIconProps extends IconProps {
+  name: AppIconKey;
+}
+
+/** Renders any icon of the app by key. */
+export function AppIcon({ name, ...props }: AppIconProps) {
+  const Glyph = APP_ICON_COMPONENTS[name] ?? SparklesIcon;
   return <Glyph {...props} />;
 }
