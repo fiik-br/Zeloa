@@ -84,7 +84,7 @@ const routes = [
 it.each(routes)('renders the real /%s route with the complete app layout', async (route, title) => {
   await renderRouter('./src/app', { initialUrl: `/${route}` });
 
-  expect(screen.getAllByText(title).length).toBeGreaterThan(0);
+  expect((await screen.findAllByText(title)).length).toBeGreaterThan(0);
   if (route === 'perfil') {
     expect(screen.getByText(strings.profile.title)).toBeOnTheScreen();
   } else if (route === 'hoje') {

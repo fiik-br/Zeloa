@@ -19,3 +19,9 @@ jest.mock('react-native-reanimated', () => {
     ZoomIn: { duration: () => ({}) },
   };
 });
+
+jest.mock('expo-font', () => ({
+  ...jest.requireActual('expo-font'),
+  // Sem fontes reais a tela raiz ficaria aguardando o carregamento antes de renderizar.
+  useFonts: () => [true, null],
+}));
