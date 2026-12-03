@@ -47,3 +47,6 @@ example
 
 # local docs and specs
 docs/
+
+# brainstorming visual companion
+.superpowers/
