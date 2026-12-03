@@ -29,6 +29,8 @@ const routine: Routine = {
   period: 'morning',
   daysOfWeek: [],
   reminderTime: null,
+  accent: 'lavanda',
+  icon: 'sparkles',
   active: true,
 };
 const step: RoutineStep = {
@@ -68,6 +70,8 @@ it('creates routine then replaces steps', async () => {
         period: 'morning',
         daysOfWeek: [],
         reminderTime: null,
+        accent: 'lavanda',
+        icon: 'sparkles',
         active: true,
       },
       [{ title: 'Limpar', instruction: '', productId: null, waitSeconds: 0, position: 0 }],

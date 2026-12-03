@@ -50,6 +50,8 @@ it('RoutineList renders routine and toggles active', async () => {
     period: 'morning',
     daysOfWeek: [],
     reminderTime: null,
+    accent: 'lavanda',
+    icon: 'sparkles',
     active: true,
   };
   const onToggleActive = jest.fn();

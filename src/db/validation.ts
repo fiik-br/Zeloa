@@ -7,6 +7,8 @@ import {
   notificationSourceTypes,
   productCategories,
   recurrenceTypes,
+  routineAccents,
+  routineIcons,
   routineKinds,
   routinePeriods,
   skinConcerns,
@@ -84,12 +86,16 @@ const routineFields = {
   period: z.enum(routinePeriods),
   daysOfWeek: z.array(z.number().int().min(0).max(6)),
   reminderTime: nullableTime,
+  accent: z.enum(routineAccents, { error: strings.validation.invalid }),
+  icon: z.enum(routineIcons, { error: strings.validation.invalid }),
   active: z.boolean(),
 };
 
 export const routineInputSchema = z.object(routineFields).extend({
   daysOfWeek: routineFields.daysOfWeek.default([]),
   reminderTime: routineFields.reminderTime.default(null),
+  accent: routineFields.accent.default('lavanda'),
+  icon: routineFields.icon.default('sparkles'),
   active: routineFields.active.default(true),
 });
 export const routineUpdateSchema = z.object(routineFields).partial();

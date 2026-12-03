@@ -11,6 +11,8 @@ const routine: Routine = {
   period: 'weekly',
   daysOfWeek: [1, 3],
   reminderTime: null,
+  accent: 'lavanda',
+  icon: 'sparkles',
   active: false,
 };
 

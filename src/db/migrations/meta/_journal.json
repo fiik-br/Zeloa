@@ -15,6 +15,13 @@
       "when": 1796227406032,
       "tag": "0001_add_database_constraints",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796306044771,
+      "tag": "0002_routine_block_style",
+      "breakpoints": true
     }
   ]
 }

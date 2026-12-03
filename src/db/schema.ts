@@ -37,6 +37,22 @@ export const productCategories = [
 ] as const;
 export const routineKinds = ['skin', 'hair'] as const;
 export const routinePeriods = ['morning', 'night', 'weekly'] as const;
+export const routineAccents = ['lavanda', 'rosa', 'pessego', 'salvia', 'ceu', 'areia'] as const;
+export const routineIcons = [
+  'droplet',
+  'lotion',
+  'sun',
+  'moon',
+  'sparkles',
+  'leaf',
+  'flower',
+  'scissors',
+  'dumbbell',
+  'heart',
+  'coffee',
+  'book',
+  'waves',
+] as const;
 export const taskCategories = ['skin', 'hair', 'habit', 'other'] as const;
 export const recurrenceTypes = ['daily', 'weekdays', 'every_n_days', 'monthly', 'once'] as const;
 export const timeOfDayValues = ['morning', 'afternoon', 'night', 'any'] as const;
@@ -62,6 +78,8 @@ export type HairType = (typeof hairTypes)[number];
 export type ProductCategory = (typeof productCategories)[number];
 export type RoutineKind = (typeof routineKinds)[number];
 export type RoutinePeriod = (typeof routinePeriods)[number];
+export type RoutineAccent = (typeof routineAccents)[number];
+export type RoutineIconKey = (typeof routineIcons)[number];
 export type TaskCategory = (typeof taskCategories)[number];
 export type RecurrenceType = (typeof recurrenceTypes)[number];
 export type TimeOfDay = (typeof timeOfDayValues)[number];
@@ -144,6 +162,8 @@ export const routines = sqliteTable(
     period: text('period', { enum: routinePeriods }).notNull(),
     daysOfWeek: text('days_of_week', { mode: 'json' }).$type<number[]>().notNull().default([]),
     reminderTime: text('reminder_time'),
+    accent: text('accent', { enum: routineAccents }).notNull().default('lavanda'),
+    icon: text('icon', { enum: routineIcons }).notNull().default('sparkles'),
     active: integer('active', { mode: 'boolean' }).notNull().default(true),
   },
   (table) => [
@@ -151,6 +171,14 @@ export const routines = sqliteTable(
     check('routines_kind_check', sql`${table.kind} IN ('skin', 'hair')`),
     check('routines_period_check', sql`${table.period} IN ('morning', 'night', 'weekly')`),
     check('routines_days_json_check', sql`json_valid(${table.daysOfWeek})`),
+    check(
+      'routines_accent_check',
+      sql`${table.accent} IN ('lavanda', 'rosa', 'pessego', 'salvia', 'ceu', 'areia')`,
+    ),
+    check(
+      'routines_icon_check',
+      sql`${table.icon} IN ('droplet', 'lotion', 'sun', 'moon', 'sparkles', 'leaf', 'flower', 'scissors', 'dumbbell', 'heart', 'coffee', 'book', 'waves')`,
+    ),
     check('routines_active_check', sql`${table.active} IN (0, 1)`),
   ],
 );

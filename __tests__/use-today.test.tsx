@@ -35,6 +35,8 @@ const routine: Routine = {
   period: 'morning',
   daysOfWeek: [],
   reminderTime: null,
+  accent: 'lavanda',
+  icon: 'sparkles',
   active: true,
 };
 const step: RoutineStep = {
