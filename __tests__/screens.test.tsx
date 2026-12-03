@@ -41,6 +41,15 @@ const mockRoutines = {
 };
 jest.mock('@/hooks/use-routines', () => ({ useRoutines: () => mockRoutines }));
 
+jest.mock('@/hooks/use-routine-progress', () => ({
+  useRoutineProgress: () => ({
+    progress: {},
+    loading: false,
+    error: null,
+    reload: jest.fn(),
+  }),
+}));
+
 const mockToday = {
   date: '2026-12-02',
   items: [],

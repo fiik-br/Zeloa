@@ -1,8 +1,10 @@
 jest.mock('expo-sqlite', () => {
   const React = jest.requireActual<typeof import('react')>('react');
+  // Instância estável: hooks memoizam o banco a partir do contexto.
+  const sqlite = {};
 
   return {
-    useSQLiteContext: () => ({}),
+    useSQLiteContext: () => sqlite,
     SQLiteProvider: ({ children }: { children: React.ReactNode }) =>
       React.createElement(React.Fragment, null, children),
   };

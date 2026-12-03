@@ -66,7 +66,10 @@ export function useRoutineArea(routineId: string | undefined): RoutineAreaState 
   const weekEnd = useMemo(() => addDaysTo(weekStart, 6), [weekStart]);
 
   const load = useCallback(async () => {
-    if (!routineId) return;
+    if (!routineId) {
+      setLoading(false);
+      return;
+    }
     setError(null);
     try {
       const [found, routineSteps, weekCompletions] = await Promise.all([

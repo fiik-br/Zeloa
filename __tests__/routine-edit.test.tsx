@@ -44,6 +44,6 @@ it('TodayItem shows instruction, wait, kind and time', async () => {
   await render(<TodayItem item={item} onToggle={onToggle} />);
   expect(screen.getByText('Limpar')).toBeOnTheScreen();
   expect(screen.getByText('Remova resíduos')).toBeOnTheScreen();
-  expect(screen.getByText(strings.tarefas.todNight)).toBeOnTheScreen();
+  expect(screen.getByText(new RegExp(strings.tarefas.todNight))).toBeOnTheScreen();
   expect(screen.getByText(/Rotinas/)).toBeOnTheScreen();
 });

@@ -39,7 +39,7 @@ it('TodayList renders habit kind and any time', async () => {
   };
   await render(<TodayList items={[habit]} onToggle={jest.fn()} />);
   expect(screen.getByText(/Hábitos/)).toBeOnTheScreen();
-  expect(screen.getByText(strings.tarefas.todAny)).toBeOnTheScreen();
+  expect(screen.getByText(new RegExp(strings.tarefas.todAny))).toBeOnTheScreen();
 });
 
 it('RoutineBlock renders routine and opens the area', async () => {
