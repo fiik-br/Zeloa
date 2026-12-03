@@ -3,14 +3,7 @@ import type { ComponentType } from 'react';
 import { routineIcons, type RoutineIconKey } from '@/db/schema';
 
 import {
-  ArrowLeftIcon,
-  BellIcon,
-  CalendarIcon,
-  ChartIcon,
-  CheckIcon,
-  CheckSquareIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
+  BookIcon,
   CoffeeIcon,
   DropletIcon,
   DumbbellIcon,
@@ -19,15 +12,10 @@ import {
   LeafIcon,
   LotionIcon,
   MoonIcon,
-  PackageIcon,
-  PencilIcon,
-  PlusIcon,
   ScissorsIcon,
   SparklesIcon,
   SunIcon,
-  UserIcon,
   WavesIcon,
-  BookIcon,
   type IconProps,
 } from './glyphs';
 

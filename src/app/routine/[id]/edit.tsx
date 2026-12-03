@@ -48,6 +48,8 @@ export default function EditRoutineScreen() {
       period: values.period,
       daysOfWeek: values.daysOfWeek,
       reminderTime: values.reminderTime,
+      accent: values.accent,
+      icon: values.icon,
       active: values.active,
     });
     await replaceSteps(id, formSteps);
@@ -71,6 +73,8 @@ export default function EditRoutineScreen() {
               period: routine.period,
               daysOfWeek: routine.daysOfWeek,
               reminderTime: routine.reminderTime,
+              accent: routine.accent,
+              icon: routine.icon,
               active: routine.active,
             }}
             initialSteps={steps}

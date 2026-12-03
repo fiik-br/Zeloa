@@ -34,6 +34,11 @@ export function weekDates(weekStart: Date): Date[] {
   return Array.from({ length: 7 }, (_, index) => addDays(weekStart, index));
 }
 
+/** Move a data em `days` dias. */
+export function addDaysTo(date: Date, days: number): Date {
+  return addDays(date, days);
+}
+
 /** Move a referência de semana em `delta` semanas. */
 export function shiftWeek(weekStart: Date, delta: number): Date {
   return addDays(weekStart, delta * 7);

@@ -53,33 +53,22 @@
       "indexes": {
         "completions_date_idx": {
           "name": "completions_date_idx",
-          "columns": [
-            "date"
-          ],
+          "columns": ["date"],
           "isUnique": false
         },
         "completions_source_idx": {
           "name": "completions_source_idx",
-          "columns": [
-            "source_type",
-            "source_id"
-          ],
+          "columns": ["source_type", "source_id"],
           "isUnique": false
         },
         "completions_product_idx": {
           "name": "completions_product_idx",
-          "columns": [
-            "product_id"
-          ],
+          "columns": ["product_id"],
           "isUnique": false
         },
         "completions_date_source_unique": {
           "name": "completions_date_source_unique",
-          "columns": [
-            "date",
-            "source_type",
-            "source_id"
-          ],
+          "columns": ["date", "source_type", "source_id"],
           "isUnique": true
         }
       },
@@ -88,12 +77,8 @@
           "name": "completions_product_id_products_id_fk",
           "tableFrom": "completions",
           "tableTo": "products",
-          "columnsFrom": [
-            "product_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["product_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -143,9 +128,7 @@
       "indexes": {
         "hair_logs_date_idx": {
           "name": "hair_logs_date_idx",
-          "columns": [
-            "date"
-          ],
+          "columns": ["date"],
           "isUnique": false
         }
       },
@@ -194,10 +177,7 @@
       "indexes": {
         "notification_map_source_idx": {
           "name": "notification_map_source_idx",
-          "columns": [
-            "source_type",
-            "source_id"
-          ],
+          "columns": ["source_type", "source_id"],
           "isUnique": false
         }
       },
@@ -307,16 +287,12 @@
       "indexes": {
         "products_category_idx": {
           "name": "products_category_idx",
-          "columns": [
-            "category"
-          ],
+          "columns": ["category"],
           "isUnique": false
         },
         "products_expires_at_idx": {
           "name": "products_expires_at_idx",
-          "columns": [
-            "expires_at"
-          ],
+          "columns": ["expires_at"],
           "isUnique": false
         }
       },
@@ -400,10 +376,7 @@
       "indexes": {
         "routine_steps_routine_idx": {
           "name": "routine_steps_routine_idx",
-          "columns": [
-            "routine_id",
-            "position"
-          ],
+          "columns": ["routine_id", "position"],
           "isUnique": false
         }
       },
@@ -412,12 +385,8 @@
           "name": "routine_steps_routine_id_routines_id_fk",
           "tableFrom": "routine_steps",
           "tableTo": "routines",
-          "columnsFrom": [
-            "routine_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["routine_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -425,12 +394,8 @@
           "name": "routine_steps_product_id_products_id_fk",
           "tableFrom": "routine_steps",
           "tableTo": "products",
-          "columnsFrom": [
-            "product_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["product_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -522,10 +487,7 @@
       "indexes": {
         "routines_kind_period_idx": {
           "name": "routines_kind_period_idx",
-          "columns": [
-            "kind",
-            "period"
-          ],
+          "columns": ["kind", "period"],
           "isUnique": false
         }
       },
@@ -651,16 +613,12 @@
       "indexes": {
         "skin_logs_date_unique": {
           "name": "skin_logs_date_unique",
-          "columns": [
-            "date"
-          ],
+          "columns": ["date"],
           "isUnique": true
         },
         "skin_logs_date_idx": {
           "name": "skin_logs_date_idx",
-          "columns": [
-            "date"
-          ],
+          "columns": ["date"],
           "isUnique": false
         }
       },
@@ -789,16 +747,12 @@
       "indexes": {
         "tasks_active_idx": {
           "name": "tasks_active_idx",
-          "columns": [
-            "active"
-          ],
+          "columns": ["active"],
           "isUnique": false
         },
         "tasks_recurrence_idx": {
           "name": "tasks_recurrence_idx",
-          "columns": [
-            "recurrence_type"
-          ],
+          "columns": ["recurrence_type"],
           "isUnique": false
         }
       },

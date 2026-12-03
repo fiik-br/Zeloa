@@ -102,10 +102,7 @@ export function WeekStrip({
                 </Text>
               </View>
               <View
-                style={[
-                  styles.dot,
-                  { backgroundColor: isDone ? colors.success : 'transparent' },
-                ]}
+                style={[styles.dot, { backgroundColor: isDone ? colors.success : 'transparent' }]}
               />
             </Pressable>
           );

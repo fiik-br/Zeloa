@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import { RoutineList } from '@/components/features/routines/RoutineList';
+import { RoutineBlock } from '@/components/features/routines/RoutineBlock';
 import { TodayList } from '@/components/features/today/TodayList';
 import type { Routine } from '@/db/repositories/routine-repository';
 import { strings } from '@/i18n/pt-BR';
@@ -42,7 +42,7 @@ it('TodayList renders habit kind and any time', async () => {
   expect(screen.getByText(strings.tarefas.todAny)).toBeOnTheScreen();
 });
 
-it('RoutineList renders routine and toggles active', async () => {
+it('RoutineBlock renders routine and opens the area', async () => {
   const routine: Routine = {
     id: 'r1',
     name: 'Pele',
@@ -54,14 +54,9 @@ it('RoutineList renders routine and toggles active', async () => {
     icon: 'sparkles',
     active: true,
   };
-  const onToggleActive = jest.fn();
-  await render(<RoutineList routines={[routine]} onToggleActive={onToggleActive} />);
+  const onPress = jest.fn();
+  await render(<RoutineBlock routine={routine} stepsTotal={2} stepsDone={1} onPress={onPress} />);
   expect(screen.getByText('Pele')).toBeOnTheScreen();
-  await fireEvent.press(screen.getByRole('button', { name: strings.rotinas.active }));
-  expect(onToggleActive).toHaveBeenCalledWith('r1', false);
-});
-
-it('RoutineList empty state', async () => {
-  await render(<RoutineList routines={[]} />);
-  expect(screen.getByText(strings.rotinas.empty)).toBeOnTheScreen();
+  await fireEvent.press(screen.getByTestId('routine-block-r1'));
+  expect(onPress).toHaveBeenCalledWith(routine);
 });

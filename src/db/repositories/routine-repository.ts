@@ -68,6 +68,14 @@ export function createRoutineRepository(db: Database) {
       .orderBy(asc(routineSteps.position));
   }
 
+  /** Etapas de todas as rotinas com a rotina dona de cada uma. */
+  async function listStepOwners(): Promise<{ id: string; routineId: string }[]> {
+    return db
+      .select({ id: routineSteps.id, routineId: routineSteps.routineId })
+      .from(routineSteps)
+      .orderBy(asc(routineSteps.position));
+  }
+
   async function replaceSteps(
     routineId: string,
     steps: RoutineStepInput[],
@@ -140,5 +148,14 @@ export function createRoutineRepository(db: Database) {
     });
   }
 
-  return { get, list, create, update, listSteps, replaceSteps, delete: remove };
+  return {
+    get,
+    list,
+    create,
+    update,
+    listSteps,
+    listStepOwners,
+    replaceSteps,
+    delete: remove,
+  };
 }

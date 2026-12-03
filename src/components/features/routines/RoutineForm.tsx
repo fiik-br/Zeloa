@@ -5,6 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
 import { Button, Card, Checkbox, Chip, Input, Select } from '@/components/ui';
+import { BlockStylePicker } from '@/components/features/routines/BlockStylePicker';
 import { RoutineStepEditor } from '@/components/features/routines/RoutineStepEditor';
 import { routineInputSchema } from '@/db/validation';
 import type { RoutineStepInput } from '@/db/validation';
@@ -51,12 +52,16 @@ export function RoutineForm({
       period: 'morning',
       daysOfWeek: [],
       reminderTime: null,
+      accent: 'lavanda',
+      icon: 'sparkles',
       active: true,
       ...defaultValues,
     },
   });
 
   const daysOfWeek = watch('daysOfWeek') ?? [];
+  const accent = watch('accent') ?? 'lavanda';
+  const icon = watch('icon') ?? 'sparkles';
 
   function toggleDay(day: number) {
     const next = daysOfWeek.includes(day)
@@ -167,6 +172,19 @@ export function RoutineForm({
         name="active"
         render={({ field }) => (
           <Checkbox label={t.active} value={field.value ?? true} onValueChange={field.onChange} />
+        )}
+      />
+
+      <Controller
+        control={control}
+        name="accent"
+        render={({ field }) => (
+          <BlockStylePicker
+            accent={field.value ?? 'lavanda'}
+            icon={icon}
+            onAccentChange={(value) => field.onChange(value)}
+            onIconChange={(value) => setValue('icon', value, { shouldValidate: true })}
+          />
         )}
       />
 
