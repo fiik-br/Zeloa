@@ -7,6 +7,8 @@ export const strings = {
     dismiss: 'Dispensar aviso',
     selected: 'selecionado',
     notSelected: 'não selecionado',
+    markDone: 'Marcar como concluído',
+    undoDone: 'Desmarcar',
     comingSoon: 'Em breve',
     comingSoonDescription: 'Esta seção começa na próxima etapa.',
     next: 'Próximo',

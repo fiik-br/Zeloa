@@ -45,6 +45,8 @@ it('TodayItem shows instruction, wait, kind and time', async () => {
   expect(screen.getByText('Limpar')).toBeOnTheScreen();
   expect(screen.getByText('Remova resíduos')).toBeOnTheScreen();
   expect(screen.getByText(strings.tarefas.todNight, { exact: false })).toBeOnTheScreen();
-  expect(screen.getByText(/Rotinas/)).toBeOnTheScreen();
+  expect(screen.getByText(strings.rotinas.title, { exact: false })).toBeOnTheScreen();
   expect(screen.getByText('1 min 30 s', { exact: false })).toBeOnTheScreen();
+  // linha inteira é um elemento acessível com todo o conteúdo visível
+  expect(screen.getByRole('checkbox', { name: /Remova resíduos/ })).toBeOnTheScreen();
 });

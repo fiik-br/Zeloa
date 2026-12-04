@@ -34,12 +34,14 @@ export function CareStepRow({
   onToggle,
 }: CareStepRowProps) {
   const { colors } = useTheme();
+  // Linha inteira é um único elemento acessível: expõe todo o conteúdo visível.
+  const a11yLabel = [title, meta, instruction].filter(Boolean).join('. ');
 
   return (
     <Pressable
       accessibilityRole="checkbox"
-      accessibilityLabel={title}
-      accessibilityHint={done ? strings.common.selected : strings.common.notSelected}
+      accessibilityLabel={a11yLabel}
+      accessibilityHint={done ? strings.common.undoDone : strings.common.markDone}
       accessibilityState={{ checked: done, disabled }}
       disabled={disabled}
       onPress={onToggle}
@@ -54,7 +56,10 @@ export function CareStepRow({
       ]}
       testID={testID}
     >
-      <View style={[styles.chip, { backgroundColor: soft }]}>
+      <View
+        style={[styles.chip, { backgroundColor: soft }]}
+        testID={testID ? `${testID}-chip` : undefined}
+      >
         <AppIcon name={icon} color={deep} size={20} />
       </View>
       <View style={styles.text}>
@@ -65,9 +70,7 @@ export function CareStepRow({
           {meta}
         </Text>
         {instruction ? (
-          <Text numberOfLines={2} style={[styles.instruction, { color: colors.textMuted }]}>
-            {instruction}
-          </Text>
+          <Text style={[styles.instruction, { color: colors.textMuted }]}>{instruction}</Text>
         ) : null}
       </View>
       <View
