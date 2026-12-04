@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 
 import RoutineAreaScreen from '@/app/routine/[id]/index';
 import type { Routine } from '@/db/repositories/routine-repository';
+import { strings } from '@/i18n/pt-BR';
 
 const routine: Routine = {
   id: 'r1',
@@ -66,6 +67,8 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ id: 'r1' }),
 }));
 
+const t = strings.rotinas.area;
+
 beforeEach(() => {
   mockArea.routine = routine;
   mockArea.steps = steps;
@@ -88,9 +91,9 @@ it('renders the routine heading, week strip, hero and care list', async () => {
   await render(<RoutineAreaScreen />);
 
   expect(screen.getByText('Pele da manhã · Pele · Manhã')).toBeOnTheScreen();
-  expect(screen.getAllByText('Cuidados de hoje').length).toBeGreaterThan(0);
-  expect(screen.getByText('Um tempo pra você')).toBeOnTheScreen();
-  expect(screen.getByText('1 de 2 de cuidados concluídos')).toBeOnTheScreen();
+  expect(screen.getAllByText(t.careList).length).toBeGreaterThan(0);
+  expect(screen.getByText(t.heroTitle)).toBeOnTheScreen();
+  expect(screen.getByText(`1 de 2 ${t.completed}`)).toBeOnTheScreen();
   expect(screen.getByText('Lavar o rosto')).toBeOnTheScreen();
   expect(screen.getByText('Hidratar')).toBeOnTheScreen();
 });
@@ -98,7 +101,7 @@ it('renders the routine heading, week strip, hero and care list', async () => {
 it('toggles a care of the selected day', async () => {
   await render(<RoutineAreaScreen />);
 
-  await fireEvent.press(screen.getByTestId('care-check-Hidratar'));
+  await fireEvent.press(screen.getByTestId('care-check-s2'));
 
   expect(mockArea.toggleStep).toHaveBeenCalledWith('s2');
 });
@@ -107,8 +110,8 @@ it('shows the paused banner and blocks toggles', async () => {
   mockArea.paused = true;
   await render(<RoutineAreaScreen />);
 
-  expect(screen.getByText('Rotina pausada')).toBeOnTheScreen();
-  await fireEvent.press(screen.getByTestId('care-check-Hidratar'));
+  expect(screen.getByText(t.pausedTitle)).toBeOnTheScreen();
+  await fireEvent.press(screen.getByTestId('care-check-s2'));
   expect(mockArea.toggleStep).not.toHaveBeenCalled();
 });
 
@@ -126,7 +129,7 @@ it('shows a loading state', async () => {
   mockArea.loading = true;
   await render(<RoutineAreaScreen />);
 
-  expect(screen.getByText('Carregando…')).toBeOnTheScreen();
+  expect(screen.getByText(strings.common.loading)).toBeOnTheScreen();
 });
 
 it('shows the load error', async () => {
@@ -140,21 +143,21 @@ it('shows the load error when the routine is missing', async () => {
   mockArea.routine = null;
   await render(<RoutineAreaScreen />);
 
-  expect(screen.getByText('Não foi possível carregar suas rotinas.')).toBeOnTheScreen();
+  expect(screen.getByText(strings.rotinas.loadError)).toBeOnTheScreen();
 });
 
 it('warns when the routine does not run on the selected day', async () => {
   mockArea.isScheduled = false;
   await render(<RoutineAreaScreen />);
 
-  expect(screen.getByText('Esta rotina não está programada para este dia.')).toBeOnTheScreen();
+  expect(screen.getByText(t.notScheduled)).toBeOnTheScreen();
 });
 
 it('warns when the routine has no care steps', async () => {
   mockArea.steps = [];
   await render(<RoutineAreaScreen />);
 
-  expect(screen.getByText('Adicione etapas para começar a cuidar.')).toBeOnTheScreen();
+  expect(screen.getByText(t.noSteps)).toBeOnTheScreen();
 });
 
 it('shows the completed badge when every care is done', async () => {
@@ -162,7 +165,7 @@ it('shows the completed badge when every care is done', async () => {
   mockArea.progress = { done: 2, total: 2 };
   await render(<RoutineAreaScreen />);
 
-  expect(screen.getByText('Completa')).toBeOnTheScreen();
+  expect(screen.getByText(t.complete)).toBeOnTheScreen();
 });
 
 it('goes back and opens the editor', async () => {

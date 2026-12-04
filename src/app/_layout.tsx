@@ -92,11 +92,7 @@ function OnboardingGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (loading || routed.current) return;
     routed.current = true;
-    // O router imperativo só fica disponível depois do primeiro render.
-    const timeout = setTimeout(() => {
-      if (!profile?.onboardingDone) router.replace('/(onboarding)');
-    }, 0);
-    return () => clearTimeout(timeout);
+    if (!profile?.onboardingDone) router.replace('/(onboarding)');
   }, [loading, profile]);
 
   return children;

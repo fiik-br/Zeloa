@@ -59,7 +59,7 @@ export default function RotinasScreen() {
           routines.length === 0 ? (
             <EmptyState
               icon={<SparklesIcon color={colors.primary} size={44} />}
-              title={t.myRoutines}
+              title={t.emptyTitle}
               description={t.empty}
               actionLabel={t.new}
               onAction={() => router.push('/routine/new')}

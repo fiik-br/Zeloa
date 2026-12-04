@@ -53,7 +53,7 @@ jest.mock('@/hooks/use-tasks', () => ({
 
 it('Rotinas screen renders', async () => {
   await render(<RotinasScreen />);
-  expect(screen.getAllByText(strings.rotinas.myRoutines).length).toBeGreaterThan(0);
+  expect(screen.getByRole('header', { name: strings.rotinas.myRoutines })).toBeOnTheScreen();
   expect(screen.getByRole('button', { name: strings.rotinas.new })).toBeOnTheScreen();
   expect(screen.getByText(strings.rotinas.empty)).toBeOnTheScreen();
 });

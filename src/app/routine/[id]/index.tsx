@@ -182,6 +182,7 @@ export default function RoutineAreaScreen() {
               meta={`${kind} · ${t.stepMeta} ${index + 1}`}
               done={area.doneStepIds.has(step.id)}
               disabled={disabled}
+              testID={`care-check-${step.id}`}
               onToggle={() => void area.toggleStep(step.id)}
             />
           ))}

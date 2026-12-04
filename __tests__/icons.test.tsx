@@ -1,14 +1,18 @@
 import { render, screen } from '@testing-library/react-native';
 
 import {
+  APP_ICON_KEYS,
+  AppIcon,
   ArrowLeftIcon,
   BellIcon,
   CalendarIcon,
   ChartIcon,
   CheckIcon,
   CheckSquareIcon,
+  ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  CloseIcon,
   PackageIcon,
   PencilIcon,
   PlusIcon,
@@ -32,8 +36,10 @@ it('renders the navigation icons', async () => {
     ChartIcon,
     CheckIcon,
     CheckSquareIcon,
+    ChevronDownIcon,
     ChevronLeftIcon,
     ChevronRightIcon,
+    CloseIcon,
     PackageIcon,
     PencilIcon,
     PlusIcon,
@@ -44,6 +50,16 @@ it('renders the navigation icons', async () => {
     await render(<Icon testID={`nav-${index}`} />);
     expect(screen.getByTestId(`nav-${index}`)).toBeOnTheScreen();
   }
+});
+
+it('renders every app icon and falls back to sparkles', async () => {
+  for (const name of APP_ICON_KEYS) {
+    await render(<AppIcon name={name} testID={`app-${name}`} />);
+    expect(screen.getByTestId(`app-${name}`)).toBeOnTheScreen();
+  }
+
+  await render(<AppIcon name={'unknown' as never} testID="app-fallback" />);
+  expect(screen.getByTestId('app-fallback')).toBeOnTheScreen();
 });
 
 it('falls back to sparkles for an unknown icon key', async () => {

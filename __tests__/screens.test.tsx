@@ -90,7 +90,7 @@ it.each(routes)('renders the real /%s route with the complete app layout', async
   } else if (route === 'hoje') {
     expect(screen.getByText(strings.hoje.empty)).toBeOnTheScreen();
   } else if (route === 'rotinas') {
-    expect(screen.getByText(strings.rotinas.empty)).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: strings.rotinas.myRoutines })).toBeOnTheScreen();
   } else {
     expect(screen.getByText(strings.common.comingSoon)).toBeOnTheScreen();
   }

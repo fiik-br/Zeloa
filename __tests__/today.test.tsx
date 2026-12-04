@@ -2,8 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { RoutineBlock } from '@/components/features/routines/RoutineBlock';
 import { TodayList } from '@/components/features/today/TodayList';
+import { kindAppearance } from '@/components/features/today/TodayItem';
 import type { Routine } from '@/db/repositories/routine-repository';
 import { strings } from '@/i18n/pt-BR';
+import { colors } from '@/theme';
 import type { TodayItem } from '@/utils/routine';
 
 const item: TodayItem = {
@@ -39,7 +41,29 @@ it('TodayList renders habit kind and any time', async () => {
   };
   await render(<TodayList items={[habit]} onToggle={jest.fn()} />);
   expect(screen.getByText(/Hábitos/)).toBeOnTheScreen();
-  expect(screen.getByText(new RegExp(strings.tarefas.todAny))).toBeOnTheScreen();
+  expect(screen.getByText(strings.tarefas.todAny, { exact: false })).toBeOnTheScreen();
+});
+
+it('TodayItem uses the theme chip of each kind', async () => {
+  const routineItem: TodayItem = { ...item, kind: 'routine_step' };
+  const habitItem: TodayItem = { ...item, kind: 'habit', sourceType: 'habit' };
+  const taskItem: TodayItem = { ...item, kind: 'task', sourceType: 'task' };
+
+  const routineAppearance = kindAppearance(routineItem.kind, colors.light);
+  const habitAppearance = kindAppearance(habitItem.kind, colors.light);
+  const taskAppearance = kindAppearance(taskItem.kind, colors.light);
+
+  expect(routineAppearance.soft).toBe(colors.light.primarySoft);
+  expect(habitAppearance.soft).toBe(colors.light.successSoft);
+  expect(taskAppearance.soft).toBe(colors.light.surfaceMuted);
+  expect(taskAppearance.deep).toBe(colors.light.textMuted);
+  expect(taskAppearance.icon).toBe('check-square');
+});
+
+it('TodayItem chip follows the dark theme', async () => {
+  const darkAppearance = kindAppearance('routine_step', colors.dark);
+  expect(darkAppearance.soft).toBe(colors.dark.primarySoft);
+  expect(darkAppearance.deep).toBe(colors.dark.primary);
 });
 
 it('RoutineBlock renders routine and opens the area', async () => {

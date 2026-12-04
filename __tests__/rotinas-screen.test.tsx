@@ -4,6 +4,7 @@ import { Alert } from 'react-native';
 
 import RotinasScreen from '@/app/(tabs)/rotinas';
 import type { Routine } from '@/db/repositories/routine-repository';
+import { strings } from '@/i18n/pt-BR';
 
 const routine: Routine = {
   id: 'r1',
@@ -49,9 +50,9 @@ beforeEach(() => {
 it('renders the grid with the daily progress of each routine', async () => {
   await render(<RotinasScreen />);
 
-  expect(screen.getByText('Minhas rotinas')).toBeOnTheScreen();
+  expect(screen.getByRole('header', { name: strings.rotinas.myRoutines })).toBeOnTheScreen();
   expect(screen.getByText('Pele da manhã')).toBeOnTheScreen();
-  expect(screen.getByText('1/3 hoje')).toBeOnTheScreen();
+  expect(screen.getByText(`1/3 ${strings.rotinas.todayProgress}`)).toBeOnTheScreen();
 });
 
 it('opens the routine area when a block is pressed', async () => {
@@ -66,8 +67,8 @@ it('creates a routine from the empty state', async () => {
   mockRoutines.routines = [];
   await render(<RotinasScreen />);
 
-  expect(screen.getAllByText('Minhas rotinas').length).toBeGreaterThan(0);
-  await fireEvent.press(screen.getByRole('button', { name: 'Nova rotina' }));
+  expect(screen.getByRole('header', { name: strings.rotinas.myRoutines })).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('button', { name: strings.rotinas.new }));
   expect(mockPush).toHaveBeenCalledWith('/routine/new');
 });
 
@@ -83,15 +84,15 @@ it('shows the loading state', async () => {
   mockRoutines.loading = true;
   await render(<RotinasScreen />);
 
-  expect(screen.getByText('Carregando…')).toBeOnTheScreen();
+  expect(screen.getByText(strings.common.loading)).toBeOnTheScreen();
 });
 
 it('shows the error and retries', async () => {
-  mockRoutines.error = 'Não foi possível carregar suas rotinas.';
+  mockRoutines.error = strings.rotinas.loadError;
   await render(<RotinasScreen />);
 
-  expect(screen.getByText('Não foi possível carregar suas rotinas.')).toBeOnTheScreen();
-  await fireEvent.press(screen.getByRole('button', { name: 'Tentar novamente' }));
+  expect(screen.getByText(strings.rotinas.loadError)).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('button', { name: strings.common.retry }));
   expect(mockRoutines.reload).toHaveBeenCalled();
 });
 
@@ -102,8 +103,8 @@ it('warns that reminders are coming later', async () => {
   await fireEvent.press(screen.getByTestId('reminders-button'));
 
   expect(alertSpy).toHaveBeenCalledWith(
-    'Lembretes a caminho',
-    'Os lembretes offline chegam na próxima fase do Zeloa.',
+    strings.rotinas.remindersSoonTitle,
+    strings.rotinas.remindersSoonBody,
     expect.any(Array),
   );
   alertSpy.mockRestore();

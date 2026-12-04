@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppIcon, CheckIcon, type AppIconKey } from '@/components/icons';
+import { strings } from '@/i18n/pt-BR';
 import { fontFamily, fontSizes, radii, spacing, useTheme } from '@/theme';
 
 export interface CareStepRowProps {
@@ -11,8 +12,12 @@ export interface CareStepRowProps {
   deep: string;
   title: string;
   meta: string;
+  /** Texto de apoio opcional (instrução do cuidado). */
+  instruction?: string;
   done: boolean;
   disabled?: boolean;
+  /** Identificador estável do item (testes e acessibilidade). */
+  testID?: string;
   onToggle: () => void;
 }
 
@@ -22,47 +27,61 @@ export function CareStepRow({
   deep,
   title,
   meta,
+  instruction,
   done,
   disabled = false,
+  testID,
   onToggle,
 }: CareStepRowProps) {
   const { colors } = useTheme();
 
   return (
-    <View
-      style={[styles.container, { backgroundColor: colors.surface, borderColor: colors.border }]}
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityLabel={title}
+      accessibilityHint={done ? strings.common.selected : strings.common.notSelected}
+      accessibilityState={{ checked: done, disabled }}
+      disabled={disabled}
+      onPress={onToggle}
+      style={({ pressed }) => [
+        styles.container,
+        {
+          backgroundColor: colors.surface,
+          borderColor: colors.border,
+          opacity: disabled ? 0.55 : 1,
+        },
+        pressed ? styles.pressed : null,
+      ]}
+      testID={testID}
     >
       <View style={[styles.chip, { backgroundColor: soft }]}>
         <AppIcon name={icon} color={deep} size={20} />
       </View>
       <View style={styles.text}>
-        <Text numberOfLines={1} style={[styles.title, { color: colors.text }]}>
+        <Text numberOfLines={2} style={[styles.title, { color: colors.text }]}>
           {title}
         </Text>
         <Text numberOfLines={1} style={[styles.meta, { color: colors.textMuted }]}>
           {meta}
         </Text>
+        {instruction ? (
+          <Text numberOfLines={2} style={[styles.instruction, { color: colors.textMuted }]}>
+            {instruction}
+          </Text>
+        ) : null}
       </View>
-      <Pressable
-        accessibilityRole="checkbox"
-        accessibilityLabel={title}
-        accessibilityState={{ checked: done, disabled }}
-        disabled={disabled}
-        hitSlop={8}
-        onPress={onToggle}
+      <View
         style={[
           styles.check,
           {
             borderColor: done ? colors.primary : colors.borderStrong,
             backgroundColor: done ? colors.primary : 'transparent',
-            opacity: disabled ? 0.4 : 1,
           },
         ]}
-        testID={`care-check-${title}`}
       >
         {done ? <CheckIcon color={colors.onPrimary} size={14} strokeWidth={2.4} /> : null}
-      </Pressable>
-    </View>
+      </View>
+    </Pressable>
   );
 }
 
@@ -74,7 +93,9 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: 1,
     padding: spacing.md,
+    minHeight: spacing.xxl + spacing.xl,
   },
+  pressed: { opacity: 0.85 },
   chip: {
     width: 42,
     height: 42,
@@ -88,6 +109,10 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.body,
   },
   meta: {
+    fontFamily: fontFamily.regular,
+    fontSize: fontSizes.caption,
+  },
+  instruction: {
     fontFamily: fontFamily.regular,
     fontSize: fontSizes.caption,
   },

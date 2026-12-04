@@ -1,5 +1,7 @@
 export const strings = {
   appName: 'Zeloa',
+  /** Eyebrow de marca usado nas telas do app. */
+  eyebrow: 'Zeloa / Cuidado pessoal',
   common: {
     close: 'Fechar',
     dismiss: 'Dispensar aviso',
@@ -146,6 +148,7 @@ export const strings = {
     delete: 'Excluir',
     edit: 'Editar',
     myRoutines: 'Minhas rotinas',
+    emptyTitle: 'Nenhuma rotina ainda',
     eyebrow: 'Zeloa / Rotinas',
     newBlock: 'Nova rotina',
     paused: 'Pausada',
@@ -204,6 +207,8 @@ export const strings = {
     todAfternoon: 'Tarde',
     todNight: 'Noite',
     todAny: 'Qualquer',
+    waitMinutes: '{minutes} min',
+    waitMinutesSeconds: '{minutes} min {seconds} s',
     reminderTime: 'Horário',
     active: 'Ativa',
     save: 'Salvar',

@@ -15,7 +15,7 @@ export default function ProdutosScreen() {
       style={[styles.safeArea, { backgroundColor: colors.background }]}
     >
       <ScrollView contentContainerStyle={styles.content} style={styles.screen}>
-        <Header eyebrow="Zeloa / Produtos" title={strings.tabs.produtos} />
+        <Header eyebrow={strings.eyebrow} title={strings.tabs.produtos} />
         <EmptyState
           icon={<PackageIcon color={colors.primary} size={44} />}
           title={strings.common.comingSoon}

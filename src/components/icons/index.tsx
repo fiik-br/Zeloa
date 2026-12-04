@@ -89,6 +89,9 @@ const APP_ICON_COMPONENTS: Record<AppIconKey, ComponentType<IconProps>> = {
   user: UserIcon,
 };
 
+/** Todas as chaves de ícone do app, na ordem do set. */
+export const APP_ICON_KEYS = Object.keys(APP_ICON_COMPONENTS) as AppIconKey[];
+
 export interface RoutineIconProps extends IconProps {
   name: RoutineIconKey;
 }

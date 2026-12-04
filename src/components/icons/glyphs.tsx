@@ -152,7 +152,7 @@ export function WavesIcon(props: IconProps) {
 
 export function CheckIcon(props: IconProps) {
   return (
-    <IconFrame strokeWidth={2.2} {...props}>
+    <IconFrame {...props} strokeWidth={props.strokeWidth ?? 2.2}>
       <Path d="M20 6.5 9.5 17 4 11.5" />
     </IconFrame>
   );
@@ -160,7 +160,7 @@ export function CheckIcon(props: IconProps) {
 
 export function PlusIcon(props: IconProps) {
   return (
-    <IconFrame strokeWidth={2} {...props}>
+    <IconFrame {...props} strokeWidth={props.strokeWidth ?? 2}>
       <Path d="M12 5v14M5 12h14" />
     </IconFrame>
   );
@@ -222,7 +222,7 @@ export function UserIcon(props: IconProps) {
 
 export function ChevronLeftIcon(props: IconProps) {
   return (
-    <IconFrame strokeWidth={2.2} {...props}>
+    <IconFrame {...props} strokeWidth={props.strokeWidth ?? 2.2}>
       <Path d="M14.5 6 9 12l5.5 6" />
     </IconFrame>
   );
@@ -230,7 +230,7 @@ export function ChevronLeftIcon(props: IconProps) {
 
 export function ChevronRightIcon(props: IconProps) {
   return (
-    <IconFrame strokeWidth={2.2} {...props}>
+    <IconFrame {...props} strokeWidth={props.strokeWidth ?? 2.2}>
       <Path d="M9.5 6 15 12l-5.5 6" />
     </IconFrame>
   );
@@ -238,7 +238,7 @@ export function ChevronRightIcon(props: IconProps) {
 
 export function ArrowLeftIcon(props: IconProps) {
   return (
-    <IconFrame strokeWidth={2} {...props}>
+    <IconFrame {...props} strokeWidth={props.strokeWidth ?? 2}>
       <Path d="M15 5l-7 7 7 7" />
     </IconFrame>
   );
@@ -254,7 +254,7 @@ export function PencilIcon(props: IconProps) {
 
 export function ChevronDownIcon(props: IconProps) {
   return (
-    <IconFrame strokeWidth={2.2} {...props}>
+    <IconFrame {...props} strokeWidth={props.strokeWidth ?? 2.2}>
       <Path d="M6 9.5l6 6 6-6" />
     </IconFrame>
   );
@@ -262,7 +262,7 @@ export function ChevronDownIcon(props: IconProps) {
 
 export function CloseIcon(props: IconProps) {
   return (
-    <IconFrame strokeWidth={2.2} {...props}>
+    <IconFrame {...props} strokeWidth={props.strokeWidth ?? 2.2}>
       <Path d="M6 6l12 12M18 6L6 18" />
     </IconFrame>
   );

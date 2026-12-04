@@ -67,6 +67,10 @@ export function useRoutineArea(routineId: string | undefined): RoutineAreaState 
 
   const load = useCallback(async () => {
     if (!routineId) {
+      setRoutine(null);
+      setSteps([]);
+      setCompletions([]);
+      setError(null);
       setLoading(false);
       return;
     }

@@ -15,7 +15,7 @@ export default function ProgressoScreen() {
       style={[styles.safeArea, { backgroundColor: colors.background }]}
     >
       <ScrollView contentContainerStyle={styles.content} style={styles.screen}>
-        <Header eyebrow="Zeloa / Progresso" title={strings.tabs.progresso} />
+        <Header eyebrow={strings.eyebrow} title={strings.tabs.progresso} />
         <EmptyState
           icon={<ChartIcon color={colors.primary} size={44} />}
           title={strings.common.comingSoon}

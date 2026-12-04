@@ -19,7 +19,7 @@ export default function HojeScreen() {
       style={[styles.safeArea, { backgroundColor: colors.background }]}
     >
       <ScrollView contentContainerStyle={styles.content} style={styles.screen}>
-        <Header eyebrow="Zeloa / Hoje" title={strings.tabs.hoje} />
+        <Header eyebrow={strings.eyebrow} title={strings.tabs.hoje} />
         <View style={styles.row}>
           <Button
             label={strings.tarefas.new}
