@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
-import EditRoutineScreen from '@/app/routine/[id]';
+import EditRoutineScreen from '@/app/routine/[id]/edit';
 import EditTaskScreen from '@/app/task/[id]';
 import NewTaskScreen from '@/app/task/new';
 import type { Routine } from '@/db/repositories/routine-repository';
@@ -19,6 +19,8 @@ const routine: Routine = {
   period: 'morning',
   daysOfWeek: [],
   reminderTime: null,
+  accent: 'lavanda',
+  icon: 'sparkles',
   active: true,
 };
 const mockUseRoutines = {

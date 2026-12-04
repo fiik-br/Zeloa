@@ -7,6 +7,8 @@ import { fontFamily, fontSizes, spacing, useTheme } from '@/theme';
 export interface HeaderProps {
   title: string;
   subtitle?: string;
+  /** Small uppercase label shown above the title, e.g. "Zeloa / Rotinas". */
+  eyebrow?: string;
   left?: ReactNode;
   right?: ReactNode;
   accessibilityLabel?: string;
@@ -17,6 +19,7 @@ export interface HeaderProps {
 export function Header({
   title,
   subtitle,
+  eyebrow,
   left,
   right,
   accessibilityLabel,
@@ -29,6 +32,9 @@ export function Header({
     <View style={[styles.container, style]}>
       {left}
       <View style={styles.text}>
+        {eyebrow ? (
+          <Text style={[styles.eyebrow, { color: colors.textMuted }]}>{eyebrow}</Text>
+        ) : null}
         <Text
           accessibilityRole="header"
           accessibilityLabel={accessibilityLabel ?? title}
@@ -53,6 +59,16 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.lg,
   },
   text: { flex: 1, gap: spacing.xs },
-  title: { fontFamily: fontFamily.bold, fontSize: fontSizes.title },
+  eyebrow: {
+    fontFamily: fontFamily.bold,
+    fontSize: fontSizes.eyebrow,
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+  },
+  title: {
+    fontFamily: fontFamily.display,
+    fontSize: fontSizes.display,
+    letterSpacing: -0.3,
+  },
   subtitle: { fontFamily: fontFamily.regular, fontSize: fontSizes.body },
 });

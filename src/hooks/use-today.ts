@@ -23,8 +23,7 @@ import {
 
 export function useToday() {
   const sqlite = useSQLiteContext();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const db = useMemo<Database>(() => drizzle(sqlite, { schema }), []);
+  const db = useMemo<Database>(() => drizzle(sqlite, { schema }), [sqlite]);
   const routineRepo = useMemo(() => createRoutineRepository(db), [db]);
   const taskRepo = useMemo(() => createTaskRepository(db), [db]);
   const completionRepo = useMemo(() => createCompletionRepository(db), [db]);

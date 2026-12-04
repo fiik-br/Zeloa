@@ -40,6 +40,11 @@ export function periodToTimeOfDay(period: RoutinePeriod): TimeOfDay {
 /** Indica se uma rotina está ativa e agendada para `date`. */
 export function isRoutineDueOn(routine: Routine, date: Date): boolean {
   if (!routine.active) return false;
+  return isRoutineScheduledOn(routine, date);
+}
+
+/** Indica se a rotina acontece no dia, ignorando se está pausada. */
+export function isRoutineScheduledOn(routine: Routine, date: Date): boolean {
   const dayOfWeek = date.getDay();
   const hasDays = routine.daysOfWeek.length > 0;
   const dayMatch = !hasDays || routine.daysOfWeek.includes(dayOfWeek);

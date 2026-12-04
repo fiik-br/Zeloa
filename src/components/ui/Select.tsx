@@ -1,8 +1,8 @@
-import { Check, ChevronDown } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 
+import { CheckIcon, ChevronDownIcon } from '@/components/icons';
 import { strings } from '@/i18n/pt-BR';
 import { fontFamily, fontSizes, radii, spacing, touchTarget, useTheme } from '@/theme';
 
@@ -69,7 +69,7 @@ export function Select<T extends string>({
         <Text style={[styles.value, { color: selectedOption ? colors.text : colors.textMuted }]}>
           {selectedOption?.label ?? placeholder}
         </Text>
-        <ChevronDown color={colors.textMuted} size={20} strokeWidth={2} />
+        <ChevronDownIcon color={colors.textMuted} size={20} strokeWidth={2} />
       </Pressable>
 
       <Sheet title={label} visible={open} onClose={() => setOpen(false)}>
@@ -98,7 +98,9 @@ export function Select<T extends string>({
                 ]}
               >
                 <Text style={[styles.optionLabel, { color: colors.text }]}>{option.label}</Text>
-                {selected ? <Check color={colors.successText} size={20} strokeWidth={2.5} /> : null}
+                {selected ? (
+                  <CheckIcon color={colors.successText} size={20} strokeWidth={2.5} />
+                ) : null}
               </Pressable>
             );
           })

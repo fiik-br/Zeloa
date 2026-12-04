@@ -1,9 +1,9 @@
-import { Check } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 
+import { CheckIcon } from '@/components/icons';
 import { fontFamily, fontSizes, radii, spacing, touchTarget, useTheme } from '@/theme';
 
 export interface CheckboxProps {
@@ -63,7 +63,7 @@ export function Checkbox({
       >
         {value ? (
           <Animated.View entering={ZoomIn.duration(120)}>
-            <Check color={colors.onPrimary} size={18} strokeWidth={2.5} />
+            <CheckIcon color={colors.onPrimary} size={18} strokeWidth={2.5} />
           </Animated.View>
         ) : null}
       </View>

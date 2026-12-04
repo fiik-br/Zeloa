@@ -1,8 +1,15 @@
+import type { SQLiteDatabase } from 'expo-sqlite';
+
+// Instância estável: os hooks memoizam `drizzle(sqlite)` na identidade deste
+// valor. Um objeto novo por render recria o repositório e refaz o efeito de
+// carregamento em laço infinito.
+const mockSqlite = {} as unknown as SQLiteDatabase;
+
 jest.mock('expo-sqlite', () => {
   const React = jest.requireActual<typeof import('react')>('react');
 
   return {
-    useSQLiteContext: () => ({}),
+    useSQLiteContext: () => mockSqlite,
     SQLiteProvider: ({ children }: { children: React.ReactNode }) =>
       React.createElement(React.Fragment, null, children),
   };

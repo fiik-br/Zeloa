@@ -16,6 +16,8 @@ function makeRoutine(overrides: Partial<Routine> = {}): Routine {
     period: 'morning',
     daysOfWeek: [],
     reminderTime: null,
+    accent: 'lavanda',
+    icon: 'sparkles',
     active: true,
     ...overrides,
   };

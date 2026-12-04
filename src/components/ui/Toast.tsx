@@ -1,7 +1,7 @@
-import { X } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 
+import { CloseIcon } from '@/components/icons';
 import { strings } from '@/i18n/pt-BR';
 import { fontFamily, fontSizes, radii, spacing, touchTarget, useTheme } from '@/theme';
 
@@ -64,7 +64,7 @@ export function Toast({
           onPress={onDismiss}
           style={({ pressed }) => [styles.dismiss, { opacity: pressed ? 0.65 : 1 }]}
         >
-          <X color={colors.textMuted} size={20} strokeWidth={2} />
+          <CloseIcon color={colors.textMuted} size={20} strokeWidth={2} />
         </Pressable>
       ) : null}
     </View>

@@ -13,6 +13,8 @@ export interface ProgressRingProps {
   trackColor?: string;
   accessibilityLabel?: string;
   valueLabel?: string;
+  /** Cor do texto central (ex.: branco sobre o hero gradiente). */
+  textColor?: string;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -24,6 +26,7 @@ export function ProgressRing({
   trackColor,
   accessibilityLabel = strings.progress.label,
   valueLabel,
+  textColor,
   style,
 }: ProgressRingProps) {
   const { colors } = useTheme();
@@ -64,7 +67,7 @@ export function ProgressRing({
         />
       </Svg>
       <Text
-        style={[styles.value, { color: colors.text }]}
+        style={[styles.value, { color: textColor ?? colors.text }]}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >

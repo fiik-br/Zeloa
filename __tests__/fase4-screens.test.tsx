@@ -19,6 +19,14 @@ jest.mock('@/hooks/use-routines', () => ({
     getRoutine: jest.fn(),
   }),
 }));
+jest.mock('@/hooks/use-routine-progress', () => ({
+  useRoutineProgress: () => ({
+    progress: {},
+    loading: false,
+    error: null,
+    reload: jest.fn(),
+  }),
+}));
 jest.mock('@/hooks/use-today', () => ({
   useToday: () => ({
     date: '2026-12-02',
@@ -45,7 +53,7 @@ jest.mock('@/hooks/use-tasks', () => ({
 
 it('Rotinas screen renders', async () => {
   await render(<RotinasScreen />);
-  expect(screen.getByText(strings.tabs.rotinas)).toBeOnTheScreen();
+  expect(screen.getByRole('header', { name: strings.rotinas.myRoutines })).toBeOnTheScreen();
   expect(screen.getByRole('button', { name: strings.rotinas.new })).toBeOnTheScreen();
   expect(screen.getByText(strings.rotinas.empty)).toBeOnTheScreen();
 });

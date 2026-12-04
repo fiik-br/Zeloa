@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react-native';
 
 import NewTaskScreen from '@/app/task/new';
 import EditTaskScreen from '@/app/task/[id]';
-import EditRoutineScreen from '@/app/routine/[id]';
+import EditRoutineScreen from '@/app/routine/[id]/edit';
 import { strings } from '@/i18n/pt-BR';
 import type { Task } from '@/db/repositories/task-repository';
 
