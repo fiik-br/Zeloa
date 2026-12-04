@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppIcon, CheckIcon, type AppIconKey } from '@/components/icons';
 import { strings } from '@/i18n/pt-BR';
-import { fontFamily, fontSizes, radii, spacing, useTheme } from '@/theme';
+import { fontFamily, fontSizes, radii, spacing, touchTarget, useTheme } from '@/theme';
 
 export interface CareStepRowProps {
   icon: AppIconKey;
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: 1,
     padding: spacing.md,
-    minHeight: spacing.xxl + spacing.xl,
+    minHeight: touchTarget,
   },
   pressed: { opacity: 0.85 },
   chip: {

@@ -2,9 +2,13 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { RoutineBlock } from '@/components/features/routines/RoutineBlock';
 import { TodayList } from '@/components/features/today/TodayList';
-import { kindAppearance } from '@/components/features/today/TodayItem';
+import {
+  kindAppearance,
+  TodayItem as TodayItemComponent,
+} from '@/components/features/today/TodayItem';
 import type { Routine } from '@/db/repositories/routine-repository';
 import { strings } from '@/i18n/pt-BR';
+import { useUiStore } from '@/store/ui-store';
 import { colors } from '@/theme';
 import type { TodayItem } from '@/utils/routine';
 
@@ -64,6 +68,13 @@ it('TodayItem chip follows the dark theme', async () => {
   const darkAppearance = kindAppearance('routine_step', colors.dark);
   expect(darkAppearance.soft).toBe(colors.dark.primarySoft);
   expect(darkAppearance.deep).toBe(colors.dark.primary);
+});
+
+it('TodayItem renders in dark mode', async () => {
+  useUiStore.getState().setThemeMode('dark');
+  await render(<TodayItemComponent item={item} onToggle={jest.fn()} />);
+  expect(screen.getByText('Limpar')).toBeOnTheScreen();
+  useUiStore.getState().setThemeMode('system');
 });
 
 it('RoutineBlock renders routine and opens the area', async () => {
