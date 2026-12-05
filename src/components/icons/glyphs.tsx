@@ -267,3 +267,11 @@ export function CloseIcon(props: IconProps) {
     </IconFrame>
   );
 }
+
+export function FlameIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Path d="M12 3.5c.8 3.2 3.2 5 3.2 8.2a4.9 4.9 0 0 1-9.8 0c0-1.6.6-2.6 1.5-3.8.3 1.1 1 1.9 2 2.3-.2-2.4.2-5.3 3.1-6.7Z" />
+    </IconFrame>
+  );
+}

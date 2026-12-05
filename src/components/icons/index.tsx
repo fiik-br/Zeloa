@@ -16,6 +16,7 @@ import {
   CloseIcon,
   CoffeeIcon,
   DropletIcon,
+  FlameIcon,
   DumbbellIcon,
   FlowerIcon,
   HeartIcon,
@@ -66,6 +67,7 @@ export type AppIconKey =
   | 'chevron-left'
   | 'chevron-right'
   | 'close'
+  | 'flame'
   | 'package'
   | 'pencil'
   | 'plus'
@@ -83,6 +85,7 @@ const APP_ICON_COMPONENTS: Record<AppIconKey, ComponentType<IconProps>> = {
   'chevron-left': ChevronLeftIcon,
   'chevron-right': ChevronRightIcon,
   close: CloseIcon,
+  flame: FlameIcon,
   package: PackageIcon,
   pencil: PencilIcon,
   plus: PlusIcon,

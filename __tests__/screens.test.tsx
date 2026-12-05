@@ -73,6 +73,25 @@ const mockTasks = {
 };
 jest.mock('@/hooks/use-tasks', () => ({ useTasks: () => mockTasks }));
 
+const mockProgress = {
+  loading: false,
+  error: null,
+  period: 30 as const,
+  days: Array.from({ length: 30 }, (_, index) => ({
+    dateKey: `2026-12-${String(index + 1).padStart(2, '0')}`,
+    scheduled: 1,
+    done: index === 0 ? 1 : 0,
+    rate: index === 0 ? 1 : 0,
+    active: index === 0,
+    complete: index === 0,
+  })),
+  summary: { avgRate: 1, activeDays: 1, completeDays: 1, totalDone: 1, totalScheduled: 30 },
+  byType: { routine: 1, habit: 0, task: 0 },
+  streak: { current: 1, best: 3 },
+  reload: jest.fn(),
+};
+jest.mock('@/hooks/use-progress', () => ({ useProgress: () => mockProgress }));
+
 const routes = [
   ['hoje', strings.tabs.hoje],
   ['rotinas', strings.tabs.rotinas],
@@ -91,6 +110,8 @@ it.each(routes)('renders the real /%s route with the complete app layout', async
     expect(screen.getByText(strings.hoje.empty)).toBeOnTheScreen();
   } else if (route === 'rotinas') {
     expect(screen.getByRole('header', { name: strings.rotinas.myRoutines })).toBeOnTheScreen();
+  } else if (route === 'progresso') {
+    expect(screen.getByText(strings.progresso.consistency)).toBeOnTheScreen();
   } else {
     expect(screen.getByText(strings.common.comingSoon)).toBeOnTheScreen();
   }
