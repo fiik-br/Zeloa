@@ -12,8 +12,10 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { initializeDatabase } from '@/db/client';
+import { UpdateBanner } from '@/components/features/app-update/UpdateBanner';
 import { useProfile } from '@/hooks/use-profile';
 import { useUiStore } from '@/store/ui-store';
+import { useUpdateStore } from '@/store/update-store';
 import { useTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -51,6 +53,11 @@ function RootContent() {
   const { scheme, colors } = useTheme();
   const baseTheme = scheme === 'dark' ? DarkTheme : DefaultTheme;
 
+  // Verificação silenciosa de atualização ao abrir o app (uma vez por sessão).
+  useEffect(() => {
+    void useUpdateStore.getState().check();
+  }, []);
+
   return (
     <ThemeProvider
       value={{
@@ -74,6 +81,7 @@ function RootContent() {
           <Stack.Screen name="(tabs)" />
         </Stack>
       </OnboardingGate>
+      <UpdateBanner />
     </ThemeProvider>
   );
 }

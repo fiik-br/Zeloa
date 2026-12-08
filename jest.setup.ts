@@ -15,6 +15,13 @@ jest.mock('expo-sqlite', () => {
   };
 });
 
+// Serviço nativo de download/instalação do APK: testes controlam via jest.mock próprio.
+jest.mock('@/services/apk-installer', () => ({
+  downloadApk: jest.fn().mockResolvedValue({ uri: 'file:///cache/zeloa-update.apk' }),
+  installApk: jest.fn().mockResolvedValue(undefined),
+  openInstallPermissionSettings: jest.fn().mockResolvedValue(undefined),
+}));
+
 jest.mock('react-native-reanimated', () => {
   const { View } = jest.requireActual<typeof import('react-native')>('react-native');
 
