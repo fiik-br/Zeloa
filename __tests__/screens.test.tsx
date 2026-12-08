@@ -73,6 +73,11 @@ const mockTasks = {
 };
 jest.mock('@/hooks/use-tasks', () => ({ useTasks: () => mockTasks }));
 
+// A checagem automática de atualizações roda no layout raiz — sem rede nos testes.
+jest.mock('@/services/github-releases', () => ({
+  fetchAvailableUpdate: jest.fn().mockResolvedValue(null),
+}));
+
 const mockProgress = {
   loading: false,
   error: null,

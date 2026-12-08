@@ -51,6 +51,24 @@ export const strings = {
     emptyTitle: 'Nada registrado ainda',
     emptyDescription: 'Conclua etapas de rotinas, tarefas e hábitos para ver seu progresso aqui.',
   },
+  atualizacoes: {
+    title: 'Atualizações',
+    currentVersion: 'Versão atual {version}',
+    check: 'Verificar atualizações',
+    checking: 'Verificando…',
+    upToDate: 'Você está na versão mais recente.',
+    availableTitle: 'Nova versão disponível',
+    availableBody: 'Versão {version} está disponível.',
+    downloadInstall: 'Baixar e instalar',
+    downloading: 'Baixando atualização…',
+    installing: 'Abrindo instalador…',
+    dismiss: 'Agora não',
+    loadError: 'Não foi possível verificar atualizações agora.',
+    downloadError: 'Não foi possível baixar a atualização.',
+    installError:
+      'Não foi possível abrir o instalador. Permita a instalação de apps desconhecidos para o Zeloa e tente de novo.',
+    openSettings: 'Permitir instalação',
+  },
   healthWarning:
     'O Zeloa organiza sua rotina e não substitui orientação de dermatologista. Em caso de acne intensa, dor, inflamação forte, cicatrizes ou reação a produtos, procure um profissional.',
   validation: {
