@@ -11,6 +11,7 @@ import {
 import type { RoutineInput, RoutineStepInput, RoutineUpdate } from '@/db/validation';
 import * as schema from '@/db/schema';
 import { strings } from '@/i18n/pt-BR';
+import { syncReminders } from '@/services/notifications/sync';
 
 export function useRoutines() {
   const sqlite = useSQLiteContext();
@@ -36,23 +37,33 @@ export function useRoutines() {
     void reload();
   }, [reload]);
 
+  const resyncReminders = useCallback(async () => {
+    try {
+      await syncReminders(db);
+    } catch {
+      // Lembretes são best-effort: nunca bloqueiam o salvamento.
+    }
+  }, [db]);
+
   const createRoutine = useCallback(
     async (input: RoutineInput, steps: RoutineStepInput[]): Promise<Routine> => {
       const routine = await repo.create(input);
       await repo.replaceSteps(routine.id, steps);
       await reload();
+      await resyncReminders();
       return routine;
     },
-    [repo, reload],
+    [repo, reload, resyncReminders],
   );
 
   const updateRoutine = useCallback(
     async (id: string, patch: RoutineUpdate): Promise<Routine> => {
       const routine = await repo.update(id, patch);
       await reload();
+      await resyncReminders();
       return routine;
     },
-    [repo, reload],
+    [repo, reload, resyncReminders],
   );
 
   const replaceSteps = useCallback(
@@ -68,8 +79,9 @@ export function useRoutines() {
     async (id: string): Promise<void> => {
       await repo.delete(id);
       await reload();
+      await resyncReminders();
     },
-    [repo, reload],
+    [repo, reload, resyncReminders],
   );
 
   const listSteps = useCallback((id: string) => repo.listSteps(id), [repo]);
