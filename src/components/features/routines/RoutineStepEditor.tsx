@@ -1,9 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Button, Card, Input } from '@/components/ui';
+import { Button, Card, Input, Select } from '@/components/ui';
+import type { SelectOption } from '@/components/ui/Select';
 import type { RoutineStepInput } from '@/db/validation';
 import { strings } from '@/i18n/pt-BR';
 import { spacing, useTheme } from '@/theme';
+
+const NO_PRODUCT = '__none__';
 
 function reindex(steps: RoutineStepInput[]): RoutineStepInput[] {
   return steps.map((step, index) => ({ ...step, position: index }));
@@ -12,9 +15,15 @@ function reindex(steps: RoutineStepInput[]): RoutineStepInput[] {
 export interface RoutineStepEditorProps {
   steps: RoutineStepInput[];
   onChange: (steps: RoutineStepInput[]) => void;
+  /** Produtos disponíveis para vincular à etapa (opcional). */
+  productOptions?: readonly SelectOption<string>[];
 }
 
-export function RoutineStepEditor({ steps, onChange }: RoutineStepEditorProps) {
+export function RoutineStepEditor({
+  steps,
+  onChange,
+  productOptions = [],
+}: RoutineStepEditorProps) {
   const { colors } = useTheme();
   const t = strings.rotinas;
 
@@ -68,6 +77,20 @@ export function RoutineStepEditor({ steps, onChange }: RoutineStepEditorProps) {
               update(index, { waitSeconds: Number.parseInt(value, 10) || 0 })
             }
           />
+          {productOptions.length > 0 ? (
+            <Select
+              label={strings.produtos.linkProduct}
+              options={[
+                { value: NO_PRODUCT, label: strings.produtos.noProduct },
+                ...productOptions,
+              ]}
+              value={step.productId ?? NO_PRODUCT}
+              onValueChange={(value) =>
+                update(index, { productId: value === NO_PRODUCT ? null : value })
+              }
+              accessibilityLabel={strings.produtos.linkProduct}
+            />
+          ) : null}
           <View style={styles.row}>
             <Button
               label={t.moveUp}

@@ -4,6 +4,8 @@ import { AppIcon, CheckIcon, type AppIconKey } from '@/components/icons';
 import { strings } from '@/i18n/pt-BR';
 import { fontFamily, fontSizes, radii, spacing, touchTarget, useTheme } from '@/theme';
 
+import { StepWaitTimer } from './StepWaitTimer';
+
 export interface CareStepRowProps {
   icon: AppIconKey;
   /** Cor suave do chip (fundo do ícone). */
@@ -14,6 +16,8 @@ export interface CareStepRowProps {
   meta: string;
   /** Texto de apoio opcional (instrução do cuidado). */
   instruction?: string;
+  /** Espera entre etapas em segundos; omitido ou 0 esconde o timer. */
+  waitSeconds?: number;
   done: boolean;
   disabled?: boolean;
   /** Identificador estável do item (testes e acessibilidade). */
@@ -28,6 +32,7 @@ export function CareStepRow({
   title,
   meta,
   instruction,
+  waitSeconds,
   done,
   disabled = false,
   testID,
@@ -38,53 +43,58 @@ export function CareStepRow({
   const a11yLabel = [title, meta, instruction].filter(Boolean).join('. ');
 
   return (
-    <Pressable
-      accessibilityRole="checkbox"
-      accessibilityLabel={a11yLabel}
-      accessibilityHint={done ? strings.common.undoDone : strings.common.markDone}
-      accessibilityState={{ checked: done, disabled }}
-      disabled={disabled}
-      onPress={onToggle}
-      style={({ pressed }) => [
-        styles.container,
-        {
-          backgroundColor: colors.surface,
-          borderColor: colors.border,
-          opacity: disabled ? 0.55 : 1,
-        },
-        pressed ? styles.pressed : null,
-      ]}
-      testID={testID}
-    >
-      <View
-        style={[styles.chip, { backgroundColor: soft }]}
-        testID={testID ? `${testID}-chip` : undefined}
-      >
-        <AppIcon name={icon} color={deep} size={20} />
-      </View>
-      <View style={styles.text}>
-        <Text numberOfLines={2} style={[styles.title, { color: colors.text }]}>
-          {title}
-        </Text>
-        <Text numberOfLines={1} style={[styles.meta, { color: colors.textMuted }]}>
-          {meta}
-        </Text>
-        {instruction ? (
-          <Text style={[styles.instruction, { color: colors.textMuted }]}>{instruction}</Text>
-        ) : null}
-      </View>
-      <View
-        style={[
-          styles.check,
+    <View>
+      <Pressable
+        accessibilityRole="checkbox"
+        accessibilityLabel={a11yLabel}
+        accessibilityHint={done ? strings.common.undoDone : strings.common.markDone}
+        accessibilityState={{ checked: done, disabled }}
+        disabled={disabled}
+        onPress={onToggle}
+        style={({ pressed }) => [
+          styles.container,
           {
-            borderColor: done ? colors.primary : colors.borderStrong,
-            backgroundColor: done ? colors.primary : 'transparent',
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+            opacity: disabled ? 0.55 : 1,
           },
+          pressed ? styles.pressed : null,
         ]}
+        testID={testID}
       >
-        {done ? <CheckIcon color={colors.onPrimary} size={14} strokeWidth={2.4} /> : null}
-      </View>
-    </Pressable>
+        <View
+          style={[styles.chip, { backgroundColor: soft }]}
+          testID={testID ? `${testID}-chip` : undefined}
+        >
+          <AppIcon name={icon} color={deep} size={20} />
+        </View>
+        <View style={styles.text}>
+          <Text numberOfLines={2} style={[styles.title, { color: colors.text }]}>
+            {title}
+          </Text>
+          <Text numberOfLines={1} style={[styles.meta, { color: colors.textMuted }]}>
+            {meta}
+          </Text>
+          {instruction ? (
+            <Text style={[styles.instruction, { color: colors.textMuted }]}>{instruction}</Text>
+          ) : null}
+        </View>
+        <View
+          style={[
+            styles.check,
+            {
+              borderColor: done ? colors.primary : colors.borderStrong,
+              backgroundColor: done ? colors.primary : 'transparent',
+            },
+          ]}
+        >
+          {done ? <CheckIcon color={colors.onPrimary} size={14} strokeWidth={2.4} /> : null}
+        </View>
+      </Pressable>
+      {waitSeconds && waitSeconds > 0 ? (
+        <StepWaitTimer seconds={waitSeconds} done={done} disabled={disabled} testID={testID} />
+      ) : null}
+    </View>
   );
 }
 

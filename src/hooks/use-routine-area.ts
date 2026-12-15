@@ -146,16 +146,27 @@ export function useRoutineArea(routineId: string | undefined): RoutineAreaState 
       if (existing) {
         await completionRepo.remove(selectedKey, 'routine_step', stepId);
       } else {
+        const step = steps.find((candidate) => candidate.id === stepId);
         await completionRepo.add({
           date: selectedKey,
           sourceType: 'routine_step',
           sourceId: stepId,
-          productId: null,
+          productId: step?.productId ?? null,
         });
       }
       await load();
     },
-    [routineId, isFuture, paused, isScheduled, completions, selectedKey, completionRepo, load],
+    [
+      routineId,
+      isFuture,
+      paused,
+      isScheduled,
+      completions,
+      steps,
+      selectedKey,
+      completionRepo,
+      load,
+    ],
   );
 
   return {

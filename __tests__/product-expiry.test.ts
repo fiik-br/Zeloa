@@ -1,31 +1,32 @@
-import { calculateProductExpiry, isLocalDate } from '@/utils/product';
+import { daysUntilExpiry, expiryStatus } from '@/utils/product-expiry';
 
-it.each([
-  ['2024-01-15', 3, '2024-04-15'],
-  ['2024-01-31', 1, '2024-02-29'],
-  ['2024-02-29', 12, '2025-02-28'],
-  ['2024-01-15', 0, '2024-01-15'],
-  ['2023-12-31', 1, '2024-01-31'],
-])('calculates product expiry from %s plus %i months', (openedAt, paoMonths, expected) => {
-  expect(calculateProductExpiry(openedAt, paoMonths)).toBe(expected);
+const today = '2026-12-10';
+
+describe('daysUntilExpiry', () => {
+  it('computes signed day differences', () => {
+    expect(daysUntilExpiry('2026-12-25', today)).toBe(15);
+    expect(daysUntilExpiry('2026-12-10', today)).toBe(0);
+    expect(daysUntilExpiry('2026-12-01', today)).toBe(-9);
+  });
+
+  it('returns null without an expiry date', () => {
+    expect(daysUntilExpiry(null, today)).toBeNull();
+    expect(daysUntilExpiry(undefined, today)).toBeNull();
+    expect(daysUntilExpiry('', today)).toBeNull();
+  });
 });
 
-it('keeps expiry unknown when opening date or PAO is missing', () => {
-  expect(calculateProductExpiry(null, 3)).toBeNull();
-  expect(calculateProductExpiry('2024-01-15', null)).toBeNull();
-  expect(calculateProductExpiry(undefined, undefined)).toBeNull();
-});
+describe('expiryStatus', () => {
+  it('classifies expired / soon / ok / unknown', () => {
+    expect(expiryStatus('2026-12-09', today)).toBe('expired');
+    expect(expiryStatus('2026-12-10', today)).toBe('soon');
+    expect(expiryStatus('2027-01-09', today)).toBe('soon'); // 30 dias
+    expect(expiryStatus('2027-01-10', today)).toBe('ok'); // 31 dias
+    expect(expiryStatus(null, today)).toBe('unknown');
+  });
 
-it('rejects invalid local dates and invalid PAO values', () => {
-  expect(isLocalDate('2024-02-30')).toBe(false);
-  expect(isLocalDate('2024-2-03')).toBe(false);
-  expect(calculateProductExpiry('not-a-date', 3)).toBeNull();
-  expect(() => calculateProductExpiry('2024-01-15', -1)).toThrow(RangeError);
-  expect(() => calculateProductExpiry('2024-01-15', 1.5)).toThrow(RangeError);
-});
-
-it('accepts only real YYYY-MM-DD dates', () => {
-  expect(isLocalDate('2024-02-29')).toBe(true);
-  expect(isLocalDate('2023-02-29')).toBe(false);
-  expect(isLocalDate('2024-01-01')).toBe(true);
+  it('respeita o parâmetro soonDays', () => {
+    expect(expiryStatus('2026-12-20', today, 5)).toBe('ok');
+    expect(expiryStatus('2026-12-14', today, 5)).toBe('soon');
+  });
 });

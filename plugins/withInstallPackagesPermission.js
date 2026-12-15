@@ -9,13 +9,18 @@ const PERMISSION = 'android.permission.REQUEST_INSTALL_PACKAGES';
 function withInstallPackagesPermission(config) {
   return withAndroidManifest(config, (config) => {
     const manifest = config.modResults;
-    manifest['uses-permission'] = manifest['uses-permission'] ?? [];
-    const alreadyPresent = manifest['uses-permission'].some(
-      (entry) => entry.$?.['android:name'] === PERMISSION,
-    );
+    const root = manifest.manifest;
+
+    if (!root) return config;
+
+    const permissions = root['uses-permission'] ?? [];
+    const alreadyPresent = permissions.some((entry) => entry.$?.['android:name'] === PERMISSION);
+
     if (!alreadyPresent) {
-      manifest['uses-permission'].push({ $: { 'android:name': PERMISSION } });
+      permissions.push({ $: { 'android:name': PERMISSION } });
+      root['uses-permission'] = permissions;
     }
+
     return config;
   });
 }

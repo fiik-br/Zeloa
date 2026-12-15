@@ -180,6 +180,8 @@ export default function RoutineAreaScreen() {
               deep={accent.deep}
               title={step.title}
               meta={`${kind} · ${t.stepMeta} ${index + 1}`}
+              instruction={step.instruction || undefined}
+              waitSeconds={step.waitSeconds}
               done={area.doneStepIds.has(step.id)}
               disabled={disabled}
               testID={`care-check-${step.id}`}

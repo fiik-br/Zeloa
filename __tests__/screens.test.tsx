@@ -97,6 +97,18 @@ const mockProgress = {
 };
 jest.mock('@/hooks/use-progress', () => ({ useProgress: () => mockProgress }));
 
+const mockProducts = {
+  products: [],
+  loading: false,
+  error: null,
+  reload: jest.fn(),
+  createProduct: jest.fn(),
+  updateProduct: jest.fn(),
+  setArchived: jest.fn(),
+  deleteProduct: jest.fn(),
+};
+jest.mock('@/hooks/use-products', () => ({ useProducts: () => mockProducts }));
+
 const routes = [
   ['hoje', strings.tabs.hoje],
   ['rotinas', strings.tabs.rotinas],
@@ -117,6 +129,8 @@ it.each(routes)('renders the real /%s route with the complete app layout', async
     expect(screen.getByRole('header', { name: strings.rotinas.myRoutines })).toBeOnTheScreen();
   } else if (route === 'progresso') {
     expect(screen.getByText(strings.progresso.consistency)).toBeOnTheScreen();
+  } else if (route === 'produtos') {
+    expect(screen.getByText(strings.produtos.empty)).toBeOnTheScreen();
   } else {
     expect(screen.getByText(strings.common.comingSoon)).toBeOnTheScreen();
   }

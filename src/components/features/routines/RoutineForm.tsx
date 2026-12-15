@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { Button, Card, Checkbox, Chip, Input, Select } from '@/components/ui';
 import { BlockStylePicker } from '@/components/features/routines/BlockStylePicker';
 import { RoutineStepEditor } from '@/components/features/routines/RoutineStepEditor';
+import { useProducts } from '@/hooks/use-products';
 import { routineInputSchema } from '@/db/validation';
 import type { RoutineStepInput } from '@/db/validation';
 import { routineKinds, routinePeriods } from '@/db/schema';
@@ -36,6 +37,11 @@ export function RoutineForm({
 }: RoutineFormProps) {
   const { colors } = useTheme();
   const t = strings.rotinas;
+  const { products } = useProducts({ archived: false });
+  const productOptions = products.map((product) => ({
+    value: product.id,
+    label: product.name,
+  }));
   const [steps, setSteps] = useState<RoutineStepInput[]>(initialSteps);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -60,7 +66,6 @@ export function RoutineForm({
   });
 
   const daysOfWeek = watch('daysOfWeek') ?? [];
-  const accent = watch('accent') ?? 'lavanda';
   const icon = watch('icon') ?? 'sparkles';
 
   function toggleDay(day: number) {
@@ -188,7 +193,7 @@ export function RoutineForm({
         )}
       />
 
-      <RoutineStepEditor steps={steps} onChange={setSteps} />
+      <RoutineStepEditor steps={steps} onChange={setSteps} productOptions={productOptions} />
 
       {saveError ? <Text style={{ color: colors.errorText }}>{saveError}</Text> : null}
       <Button
