@@ -29,6 +29,7 @@
     "plugins": [
       "./plugins/withInstallPackagesPermission",
       "expo-router",
+      "expo-notifications",
       [
         "expo-splash-screen",
         {

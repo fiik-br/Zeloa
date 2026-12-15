@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ProfileForm, type ProfileFormValues } from '@/components/features/ProfileForm';
 import { UpdateCard } from '@/components/features/app-update/UpdateCard';
+import { ReminderCard } from '@/components/features/reminders/ReminderCard';
 import { Button, Card, Header } from '@/components/ui';
 import { useProfile } from '@/hooks/use-profile';
 import { strings } from '@/i18n/pt-BR';
@@ -80,6 +81,7 @@ export default function PerfilScreen() {
           </Text>
         </Card>
         <UpdateCard />
+        <ReminderCard />
       </ScrollView>
     </SafeAreaView>
   );

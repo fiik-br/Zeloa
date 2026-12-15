@@ -7,6 +7,7 @@ import { createTaskRepository, type Task } from '@/db/repositories/task-reposito
 import type { TaskInput, TaskUpdate } from '@/db/validation';
 import * as schema from '@/db/schema';
 import { strings } from '@/i18n/pt-BR';
+import { syncReminders } from '@/services/notifications/sync';
 
 export function useTasks() {
   const sqlite = useSQLiteContext();
@@ -32,22 +33,32 @@ export function useTasks() {
     void reload();
   }, [reload]);
 
+  const resyncReminders = useCallback(async () => {
+    try {
+      await syncReminders(db);
+    } catch {
+      // Lembretes são best-effort: nunca bloqueiam o salvamento.
+    }
+  }, [db]);
+
   const createTask = useCallback(
     async (input: TaskInput): Promise<Task> => {
       const task = await repo.create(input);
       await reload();
+      await resyncReminders();
       return task;
     },
-    [repo, reload],
+    [repo, reload, resyncReminders],
   );
 
   const updateTask = useCallback(
     async (id: string, patch: TaskUpdate): Promise<Task> => {
       const task = await repo.update(id, patch);
       await reload();
+      await resyncReminders();
       return task;
     },
-    [repo, reload],
+    [repo, reload, resyncReminders],
   );
 
   const setActive = useCallback(
@@ -63,8 +74,9 @@ export function useTasks() {
     async (id: string): Promise<void> => {
       await repo.delete(id);
       await reload();
+      await resyncReminders();
     },
-    [repo, reload],
+    [repo, reload, resyncReminders],
   );
 
   const tasks = useMemo(() => items.filter((t) => t.category !== 'habit'), [items]);
